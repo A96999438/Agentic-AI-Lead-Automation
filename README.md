@@ -83,10 +83,13 @@ Agentic-AI-Lead-Automation/
 │   └── schemas.py
 │
 ├── docs/
-│   ├── system_architecture.md
 │   ├── system_architecture.png
+│   ├── workflow_diagram.png
+│   ├── system_architecture.md
 │   ├── workflow_diagram.md
-│   └── workflow_diagram.png
+│   ├── SCORING_RUBRIC.md
+│   ├── MINI_PRD.md
+│   └── REFLECTION.md
 │
 ├── evaluation/
 │   ├── crm_evaluation.py
