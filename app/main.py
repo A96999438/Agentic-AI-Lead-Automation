@@ -7,7 +7,8 @@ from sqlalchemy.orm import Session
 from app.schemas import (
     WebsiteLeadPayload,
     InstagramLeadPayload,
-    NormalizedLead
+    NormalizedLead,
+    LeadRoutingResult
 )
 
 from app.database import init_db, get_db
@@ -17,6 +18,7 @@ from agents.qualification_agent import qualify_lead
 from services.lead_service import create_or_update_lead
 from services.scoring_service import score_lead
 from services.routing_service import route_lead, is_opt_out_request
+from services.status_service import validate_status_transition
 
 
 @asynccontextmanager
@@ -125,6 +127,8 @@ def process_lead(
         )
 
     # 5. Save lead, qualification, scoring and routing in CRM.
+    
+    # 5. Save lead, qualification, scoring and routing in CRM.
     try:
         lead_id, created_new_lead = create_or_update_lead(
             db=db,
@@ -140,12 +144,51 @@ def process_lead(
         if lead_record is None:
             raise RuntimeError("Saved lead could not be found")
 
+        # Check whether this customer has opted out previously.
+        previously_opted_out = (
+            str(lead_record.opted_out).lower() == "true"
+        )
+
+        current_opt_out_request = is_opt_out_request(
+            normalized_lead.message
+        )
+
+        # Opt-out protection: never generate another contact draft.
+        if previously_opted_out or current_opt_out_request:
+            routing_result = LeadRoutingResult(
+                route="opt_out",
+                status="Opted Out",
+                reason="Customer has requested no further automated contact.",
+                next_action="Suppress automated contact and retain the opt-out record.",
+                message_draft=None,
+                suppress_automated_contact=True
+            )
+
+            lead_record.opted_out = "true"
+
+        # Human review must not be bypassed automatically.
+        elif lead_record.status == "Human Review":
+            routing_result = LeadRoutingResult(
+                route="human_review",
+                status="Human Review",
+                reason="This lead is already awaiting human review.",
+                next_action="Keep the lead assigned for human review.",
+                message_draft=None,
+                suppress_automated_contact=True
+            )
+
+        # Validate every CRM status change.
+        validate_status_transition(
+            current_status=lead_record.status or "New",
+            new_status=routing_result.status
+        )
+
         # Save scoring details.
         lead_record.score = scoring_result.category
         lead_record.score_reason = scoring_result.reason
         lead_record.confidence = scoring_result.confidence
 
-        # Save all AI processing results together.
+        # Save qualification, scoring and routing together.
         qualification_data = qualification.model_dump(mode="json")
 
         qualification_data["scoring"] = (
@@ -158,14 +201,10 @@ def process_lead(
 
         lead_record.qualification_data = qualification_data
 
-        # Update CRM status based on routing decision.
+        # Update CRM status after validation.
         lead_record.status = routing_result.status
 
-        # Record opt-out requests permanently.
-        if is_opt_out_request(normalized_lead.message):
-            lead_record.opted_out = "true"
-
-        # Add routing decision to activity history.
+        # Record routing decision in activity history.
         activity = LeadActivity(
             lead_id=lead_id,
             event_type="lead_routed",
@@ -176,7 +215,6 @@ def process_lead(
         )
 
         db.add(activity)
-
         db.commit()
 
     except Exception as error:
@@ -191,6 +229,7 @@ def process_lead(
             status_code=500,
             detail="Unable to save lead in the CRM"
         )
+
 
     # 6. Return the complete processing result.
     return {
