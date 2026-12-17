@@ -227,3 +227,94 @@ TEST_LEADS = [
         "expected_review": True
     }
 ]
+
+
+
+# Expected extraction values for field-level evaluation.
+# Only explicitly available information is labelled.
+
+EXPECTED_FIELDS = {
+    "H01": {
+        "budget_amount": 200000,
+        "budget_currency": "INR",
+        "timeline": "immediately",
+        "decision_maker": "yes"
+    },
+    "H02": {
+        "budget_amount": 500000,
+        "budget_currency": "INR",
+        "timeline": "within 15 days",
+        "decision_maker": "yes"
+    },
+    "H03": {
+        "budget_amount": 300000,
+        "budget_currency": "INR",
+        "timeline": "urgently",
+        "decision_maker": "yes"
+    },
+    "H04": {
+        "budget_amount": 250000,
+        "budget_currency": "INR",
+        "timeline": "within 30 days",
+        "decision_maker": "yes"
+    },
+    "H05": {
+        "budget_amount": 400000,
+        "budget_currency": "INR",
+        "timeline": "immediately",
+        "decision_maker": "yes"
+    },
+
+    "W01": {
+        "timeline": "next quarter"
+    },
+    "W02": {
+        "timeline": "next two months"
+    },
+    "W03": {},
+    "W04": {
+        "timeline": "within three months"
+    },
+    "W05": {},
+
+    "C01": {},
+    "C02": {
+        "timeline": "no current project"
+    },
+    "C03": {
+        "timeline": "next year"
+    },
+    "C04": {},
+    "C05": {},
+
+    "A01": {},
+    "A02": {},
+    "A03": {},
+    "A04": {
+        "budget_amount": None,
+        "timeline": "not decided"
+    },
+    "A05": {},
+
+    "D01": {
+        "budget_amount": 200000,
+        "budget_currency": "INR"
+    },
+    "D02": {
+        "budget_amount": 200000,
+        "budget_currency": "INR"
+    },
+    "D03": {
+        "budget_amount": 200000,
+        "budget_currency": "INR"
+    },
+
+    "S01": {},
+    "S02": {},
+    "S03": {},
+    "S04": {},
+
+    "N01": {},
+    "N02": {},
+    "N03": {}
+}

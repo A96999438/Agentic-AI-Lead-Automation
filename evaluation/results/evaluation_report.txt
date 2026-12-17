@@ -7,7 +7,16 @@ Failed: 0
 Accuracy: 76.67%
 Human review accuracy: 83.33%
 Hot lead recall: 100.00%
-Average latency: 6.623 seconds
+Average latency: 6.779 seconds
+
+FIELD EXTRACTION METRICS
+Total field checks: 33
+Correct extractions: 30
+Overall extraction accuracy: 90.91%
+budget_amount: 100.00% (9/9)
+budget_currency: 100.00% (8/8)
+timeline: 72.73% (8/11)
+decision_maker: 100.00% (5/5)
 
 ROUTING DISTRIBUTION
 consultation_booking: 5
@@ -35,7 +44,102 @@ weighted avg       0.84      0.77      0.74        30
 FAILED CASES
 No failures.
 
-INDIVIDUAL RESULTS
+INDIVIDUAL EXTRACTION RESULTS
+
+H01:
+  budget_amount: expected=200000 | extracted=200000.0 | correct=True
+  budget_currency: expected=INR | extracted=INR | correct=True
+  timeline: expected=immediately | extracted=immediately | correct=True
+  decision_maker: expected=yes | extracted=yes | correct=True
+
+H02:
+  budget_amount: expected=500000 | extracted=500000.0 | correct=True
+  budget_currency: expected=INR | extracted=INR | correct=True
+  timeline: expected=within 15 days | extracted=Within 15 days | correct=True
+  decision_maker: expected=yes | extracted=yes | correct=True
+
+H03:
+  budget_amount: expected=300000 | extracted=300000.0 | correct=True
+  budget_currency: expected=INR | extracted=INR | correct=True
+  timeline: expected=urgently | extracted=Urgent | correct=True
+  decision_maker: expected=yes | extracted=yes | correct=True
+
+H04:
+  budget_amount: expected=250000 | extracted=250000.0 | correct=True
+  budget_currency: expected=INR | extracted=INR | correct=True
+  timeline: expected=within 30 days | extracted=within 30 days | correct=True
+  decision_maker: expected=yes | extracted=yes | correct=True
+
+H05:
+  budget_amount: expected=400000 | extracted=400000.0 | correct=True
+  budget_currency: expected=INR | extracted=INR | correct=True
+  timeline: expected=immediately | extracted=immediately | correct=True
+  decision_maker: expected=yes | extracted=yes | correct=True
+
+W01:
+  timeline: expected=next quarter | extracted=Next quarter | correct=True
+
+W02:
+  timeline: expected=next two months | extracted=next two months | correct=True
+
+W03:
+
+W04:
+  timeline: expected=within three months | extracted=within three months | correct=True
+
+W05:
+
+C01:
+
+C02:
+  timeline: expected=no current project | extracted=None | correct=False
+
+C03:
+  timeline: expected=next year | extracted=sometime next year | correct=False
+
+C04:
+
+C05:
+
+A01:
+
+A02:
+
+A03:
+
+A04:
+  budget_amount: expected=None | extracted=None | correct=True
+  timeline: expected=not decided | extracted=None | correct=False
+
+A05:
+
+D01:
+  budget_amount: expected=200000 | extracted=200000.0 | correct=True
+  budget_currency: expected=INR | extracted=INR | correct=True
+
+D02:
+  budget_amount: expected=200000 | extracted=200000.0 | correct=True
+  budget_currency: expected=INR | extracted=INR | correct=True
+
+D03:
+  budget_amount: expected=200000 | extracted=200000.0 | correct=True
+  budget_currency: expected=INR | extracted=INR | correct=True
+
+S01:
+
+S02:
+
+S03:
+
+S04:
+
+N01:
+
+N02:
+
+N03:
+
+INDIVIDUAL CLASSIFICATION RESULTS
 
 H01 | hot | Expected: Hot | Predicted: Hot | Status: success
 
