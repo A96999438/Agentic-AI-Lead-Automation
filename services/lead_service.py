@@ -24,9 +24,9 @@ def create_or_update_lead(
     db: Session,
     payload,
     normalized_lead,
-    qualification=None
+    qualification=None,
+    commit=True
 ):
-
     source = normalized_lead.source
     event_id = normalized_lead.source_event_id
 
@@ -40,7 +40,6 @@ def create_or_update_lead(
         return existing_event.lead_id, False
 
     try:
-
         lead = None
 
         # 2. First priority: Instagram sender ID.
@@ -48,7 +47,6 @@ def create_or_update_lead(
             source == "instagram"
             and normalized_lead.instagram_sender_id
         ):
-
             sender_id = normalized_lead.instagram_sender_id.strip()
 
             lead = db.query(Lead).filter_by(
@@ -57,49 +55,43 @@ def create_or_update_lead(
 
         # 3. Second priority: Email or phone.
         if lead is None:
-
             conditions = []
 
             if normalized_lead.email:
-
                 conditions.append(
                     func.lower(Lead.email)
                     == normalized_lead.email.strip().lower()
                 )
 
             if normalized_lead.phone:
-
                 conditions.append(
                     Lead.phone == normalized_lead.phone.strip()
                 )
 
             if conditions:
-
                 lead = db.query(Lead).filter(
                     or_(*conditions)
                 ).first()
 
-        # Track whether a new CRM record is created.
         created_new_lead = False
 
         # 4. Create a new lead if no match exists.
         if lead is None:
-
             lead = Lead(
                 source=source,
                 name=normalized_lead.name,
-
-                email=normalized_lead.email.strip().lower()
-                if normalized_lead.email else None,
-
-                phone=normalized_lead.phone.strip()
-                if normalized_lead.phone else None,
-
+                email=(
+                    normalized_lead.email.strip().lower()
+                    if normalized_lead.email else None
+                ),
+                phone=(
+                    normalized_lead.phone.strip()
+                    if normalized_lead.phone else None
+                ),
                 instagram_sender_id=(
                     normalized_lead.instagram_sender_id.strip()
                     if normalized_lead.instagram_sender_id else None
                 ),
-
                 message=normalized_lead.message,
                 status="New"
             )
@@ -117,7 +109,6 @@ def create_or_update_lead(
             )
 
         else:
-
             # 5. Update the existing customer's information.
             lead.message = normalized_lead.message
 
@@ -135,7 +126,6 @@ def create_or_update_lead(
                 normalized_lead.instagram_sender_id
                 and not lead.instagram_sender_id
             ):
-
                 lead.instagram_sender_id = (
                     normalized_lead.instagram_sender_id.strip()
                 )
@@ -149,7 +139,6 @@ def create_or_update_lead(
 
         # 6. Store AI qualification information.
         if qualification is not None:
-
             lead.qualification_data = (
                 qualification.model_dump(mode="json")
             )
@@ -170,7 +159,7 @@ def create_or_update_lead(
                 "AI qualification completed"
             )
 
-        # 7. Record the webhook event.
+        # 7. Record the webhook event in the same transaction.
         event = InboundEvent(
             source=source,
             event_id=event_id,
@@ -179,11 +168,16 @@ def create_or_update_lead(
 
         db.add(event)
 
-        db.commit()
+        # Flush sends pending SQL statements to the database
+        # without committing the transaction.
+        db.flush()
+
+        # Preserve the old behaviour for existing callers.
+        if commit:
+            db.commit()
 
         return lead.id, created_new_lead
 
     except Exception:
-
         db.rollback()
         raise
