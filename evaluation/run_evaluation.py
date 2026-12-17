@@ -483,6 +483,7 @@ def main():
         result = evaluate_lead(test_case, "v1")
         v1_results.append(result)
         print("Status:", result["status"])
+        time.sleep(5)
 
     # Six-case comparison using prompt v2.
     cases_by_id = {
@@ -500,6 +501,8 @@ def main():
         result = evaluate_lead(cases_by_id[case_id], "v2")
         v2_results.append(result)
         print("Status:", result["status"])
+
+        time.sleep(5)
 
     # Deterministic CRM checks.
     print("\nRunning isolated CRM duplicate checks...")
