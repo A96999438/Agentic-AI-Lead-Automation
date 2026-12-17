@@ -134,3 +134,35 @@ class InboundEvent(Base):
             name="uq_source_event"
         ),
     )
+
+
+
+class AuditLog(Base):
+    __tablename__ = "audit_logs"
+
+    id = Column(Integer, primary_key=True, index=True)
+
+    lead_id = Column(
+        Integer,
+        ForeignKey("leads.id"),
+        nullable=False,
+        index=True
+    )
+
+    event_type = Column(String(100), nullable=False)
+
+    input_data = Column(JSON, nullable=True)
+    output_data = Column(JSON, nullable=True)
+
+    model_name = Column(String(100), nullable=True)
+    prompt_version = Column(String(50), nullable=True)
+
+    action_taken = Column(Text, nullable=True)
+
+    created_at = Column(
+        DateTime(timezone=True),
+        default=utc_now,
+        nullable=False
+    )
+
+    lead = relationship("Lead")

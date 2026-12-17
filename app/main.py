@@ -1,4 +1,5 @@
 
+import re
 from contextlib import asynccontextmanager
 
 from fastapi import FastAPI, Depends, HTTPException
@@ -12,7 +13,8 @@ from app.schemas import (
 )
 
 from app.database import init_db, get_db
-from app.models import Lead, InboundEvent, LeadActivity
+from app.models import Lead, InboundEvent, LeadActivity, AuditLog
+from app.config import GEMINI_MODEL
 
 from agents.qualification_agent import qualify_lead
 from services.lead_service import create_or_update_lead
@@ -51,6 +53,51 @@ def health_check():
         "status": "healthy"
     }
 
+
+
+PROMPT_VERSION = "qualification_v1"
+
+
+def mask_sensitive_data(value):
+    """Mask email addresses and phone numbers in audit data."""
+
+    if not value:
+        return value
+
+    value = re.sub(
+        r"\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}\b",
+        "[EMAIL_MASKED]",
+        str(value)
+    )
+
+    value = re.sub(
+        r"(?<!\w)(?:\+?\d[\d\s().-]{7,}\d)(?!\w)",
+        "[PHONE_MASKED]",
+        value
+    )
+
+    return value
+
+def mask_audit_data(data):
+    """Recursively mask contact details in audit output."""
+
+    if isinstance(data, dict):
+        return {
+            key: (
+                "[EMAIL_MASKED]" if key.lower() == "email" and value
+                else "[PHONE_MASKED]" if key.lower() == "phone" and value
+                else mask_audit_data(value)
+            )
+            for key, value in data.items()
+        }
+
+    if isinstance(data, list):
+        return [mask_audit_data(item) for item in data]
+
+    if isinstance(data, str):
+        return mask_sensitive_data(data)
+
+    return data
 
 def process_lead(
     normalized_lead: NormalizedLead,
@@ -245,8 +292,49 @@ def process_lead(
             )
         )
 
+        
         db.add(activity)
+
+        # Prepare privacy-masked audit input.
+        audit_input = {
+            "source": normalized_lead.source,
+            "source_event_id": normalized_lead.source_event_id,
+            "name": normalized_lead.name,
+            "email": "[EMAIL_MASKED]" if normalized_lead.email else None,
+            "phone": "[PHONE_MASKED]" if normalized_lead.phone else None,
+            "message": mask_sensitive_data(normalized_lead.message)
+        }
+
+        # Record qualification, scoring and routing decisions.
+        audit_output = {
+            "qualification": qualification.model_dump(mode="json"),
+            "scoring": scoring_result.model_dump(mode="json"),
+            "routing": routing_result.model_dump(mode="json")
+        }
+
+        # Describe the action actually taken.
+        if routing_result.suppress_automated_contact:
+            action_taken = "Automated contact suppressed"
+        elif routing_result.message_draft:
+            action_taken = "Automated contact draft prepared"
+        else:
+            action_taken = "No automated contact draft prepared"
+
+        audit_record = AuditLog(
+            lead_id=lead_id,
+            event_type="lead_processed",
+            input_data=audit_input,
+            output_data=mask_audit_data(audit_output),
+            model_name=GEMINI_MODEL,
+            prompt_version=PROMPT_VERSION,
+            action_taken=action_taken
+        )
+
+        db.add(audit_record)
+
+        # Save CRM and audit records together.
         db.commit()
+
 
     except Exception as error:
         db.rollback()
