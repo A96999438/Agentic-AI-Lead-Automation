@@ -1,0 +1,32 @@
+
+from datetime import datetime, timezone
+from typing import Literal
+
+from pydantic import BaseModel, Field
+
+
+class WebsiteLeadPayload(BaseModel):
+    form_submission_id: str
+    full_name: str
+    email: str | None = None
+    phone: str | None = None
+    message: str = Field(min_length=1)
+
+
+class InstagramLeadPayload(BaseModel):
+    message_id: str
+    sender_id: str
+    username: str | None = None
+    text: str = Field(min_length=1)
+
+
+class NormalizedLead(BaseModel):
+    source: Literal["website", "instagram"]
+    source_event_id: str
+    name: str | None = None
+    email: str | None = None
+    phone: str | None = None
+    message: str
+    received_at: datetime = Field(
+        default_factory=lambda: datetime.now(timezone.utc)
+    )
