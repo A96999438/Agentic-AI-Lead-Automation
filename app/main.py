@@ -19,7 +19,10 @@ from services.lead_service import create_or_update_lead
 from services.scoring_service import score_lead
 from services.routing_service import route_lead, is_opt_out_request
 from services.status_service import validate_status_transition
-
+from services.follow_up_service import (
+    can_prepare_automated_contact,
+    record_automated_contact
+)
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
@@ -134,7 +137,8 @@ def process_lead(
             db=db,
             payload=None,
             normalized_lead=normalized_lead,
-            qualification=qualification
+            qualification=qualification,
+            commit=False
         )
 
         lead_record = db.query(Lead).filter_by(
@@ -176,6 +180,33 @@ def process_lead(
                 message_draft=None,
                 suppress_automated_contact=True
             )
+
+        
+        # Check the automated contact limit before preparing another draft.
+        if routing_result.message_draft:
+
+            if can_prepare_automated_contact(db, lead_id):
+
+                # Record the prepared draft in CRM activity history.
+                record_automated_contact(db, lead_id)
+
+            else:
+
+                routing_result = LeadRoutingResult(
+                    route=routing_result.route,
+                    status=routing_result.status,
+                    reason=(
+                        routing_result.reason
+                        + " Automated contact limit reached or contact is restricted."
+                    ),
+                    next_action=(
+                        "Do not prepare another automated contact. "
+                        "Wait for an authorised human review."
+                    ),
+                    message_draft=None,
+                    suppress_automated_contact=True
+                )
+
 
         # Validate every CRM status change.
         validate_status_transition(
