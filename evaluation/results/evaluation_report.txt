@@ -4,10 +4,10 @@ LEAD AUTOMATION EVALUATION REPORT
 Total leads: 30
 Successful: 30
 Failed: 0
-Accuracy: 76.67%
+Accuracy: 83.33%
 Human review accuracy: 83.33%
 Hot lead recall: 100.00%
-Average latency: 6.779 seconds
+Average latency: 5.600 seconds
 
 FIELD EXTRACTION METRICS
 Total field checks: 33
@@ -20,26 +20,26 @@ decision_maker: 100.00% (5/5)
 
 ROUTING DISTRIBUTION
 consultation_booking: 5
-personalized_follow_up: 4
-nurture: 17
+personalized_follow_up: 6
+nurture: 15
 human_review: 4
 
 CONFUSION MATRIX
 Labels: ['Hot', 'Warm', 'Cold']
 [[ 5  0  0]
- [ 0  4  7]
+ [ 0  6  5]
  [ 0  0 14]]
 
 CLASSIFICATION REPORT
               precision    recall  f1-score   support
 
          Hot       1.00      1.00      1.00         5
-        Warm       1.00      0.36      0.53        11
-        Cold       0.67      1.00      0.80        14
+        Warm       1.00      0.55      0.71        11
+        Cold       0.74      1.00      0.85        14
 
-    accuracy                           0.77        30
-   macro avg       0.89      0.79      0.78        30
-weighted avg       0.84      0.77      0.74        30
+    accuracy                           0.83        30
+   macro avg       0.91      0.85      0.85        30
+weighted avg       0.88      0.83      0.82        30
 
 FAILED CASES
 No failures.
@@ -55,19 +55,19 @@ H01:
 H02:
   budget_amount: expected=500000 | extracted=500000.0 | correct=True
   budget_currency: expected=INR | extracted=INR | correct=True
-  timeline: expected=within 15 days | extracted=Within 15 days | correct=True
+  timeline: expected=within 15 days | extracted=15 days | correct=True
   decision_maker: expected=yes | extracted=yes | correct=True
 
 H03:
   budget_amount: expected=300000 | extracted=300000.0 | correct=True
   budget_currency: expected=INR | extracted=INR | correct=True
-  timeline: expected=urgently | extracted=Urgent | correct=True
+  timeline: expected=urgently | extracted=urgently | correct=True
   decision_maker: expected=yes | extracted=yes | correct=True
 
 H04:
   budget_amount: expected=250000 | extracted=250000.0 | correct=True
   budget_currency: expected=INR | extracted=INR | correct=True
-  timeline: expected=within 30 days | extracted=within 30 days | correct=True
+  timeline: expected=within 30 days | extracted=30 days | correct=True
   decision_maker: expected=yes | extracted=yes | correct=True
 
 H05:
@@ -77,15 +77,15 @@ H05:
   decision_maker: expected=yes | extracted=yes | correct=True
 
 W01:
-  timeline: expected=next quarter | extracted=Next quarter | correct=True
+  timeline: expected=next quarter | extracted=next quarter | correct=True
 
 W02:
-  timeline: expected=next two months | extracted=next two months | correct=True
+  timeline: expected=next two months | extracted=Next two months | correct=True
 
 W03:
 
 W04:
-  timeline: expected=within three months | extracted=within three months | correct=True
+  timeline: expected=within three months | extracted=Within three months | correct=True
 
 W05:
 
@@ -95,7 +95,7 @@ C02:
   timeline: expected=no current project | extracted=None | correct=False
 
 C03:
-  timeline: expected=next year | extracted=sometime next year | correct=False
+  timeline: expected=next year | extracted=Sometime next year | correct=False
 
 C04:
 
@@ -153,11 +153,11 @@ H05 | hot | Expected: Hot | Predicted: Hot | Status: success
 
 W01 | warm | Expected: Warm | Predicted: Warm | Status: success
 
-W02 | warm | Expected: Warm | Predicted: Cold | Status: success
+W02 | warm | Expected: Warm | Predicted: Warm | Status: success
 
 W03 | warm | Expected: Warm | Predicted: Cold | Status: success
 
-W04 | warm | Expected: Warm | Predicted: Cold | Status: success
+W04 | warm | Expected: Warm | Predicted: Warm | Status: success
 
 W05 | warm | Expected: Warm | Predicted: Cold | Status: success
 

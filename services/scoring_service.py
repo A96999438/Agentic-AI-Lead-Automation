@@ -29,13 +29,28 @@ def score_budget(qualification: QualificationData):
     return 0, "Budget information missing or unclear"
 
 
-def score_timeline(qualification: QualificationData):
-    """Score the urgency of the customer's project."""
 
-    timeline = (qualification.timeline or "").lower()
+def score_timeline(qualification: QualificationData):
+    """Score the urgency of the customer's project timeline."""
+
+    timeline = (qualification.timeline or "").lower().strip()
 
     if not timeline:
         return 0, "Project timeline not provided"
+
+    # No confirmed timeline: do not award timeline points.
+    unclear_signals = [
+        "no current project",
+        "not decided",
+        "undecided",
+        "not sure",
+        "no timeline",
+        "haven't decided",
+        "have not decided",
+    ]
+
+    if any(signal in timeline for signal in unclear_signals):
+        return 0, "No confirmed project timeline"
 
     urgent_signals = [
         "immediately",
@@ -46,18 +61,33 @@ def score_timeline(qualification: QualificationData):
         "within 15 days",
         "15 days",
         "within 30 days",
+        "30 days",
         "within a month",
-        "this month"
+        "this month",
     ]
 
     medium_signals = [
         "within 2 months",
+        "within two months",
+        "next 2 months",
+        "next two months",
+        "in 2 months",
+        "in two months",
+        "within the next 2 months",
+        "within the next two months",
         "within 3 months",
+        "within three months",
+        "next 3 months",
+        "next three months",
+        "in 3 months",
+        "in three months",
+        "within the next 3 months",
+        "within the next three months",
         "next month",
         "next 30 days",
         "60 days",
         "90 days",
-        "quarter"
+        "quarter",
     ]
 
     long_term_signals = [
@@ -65,7 +95,7 @@ def score_timeline(qualification: QualificationData):
         "six months",
         "next year",
         "later",
-        "not urgent"
+        "not urgent",
     ]
 
     if any(signal in timeline for signal in urgent_signals):

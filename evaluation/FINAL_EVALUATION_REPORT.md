@@ -174,3 +174,62 @@ The current results provide a reproducible baseline for further evaluation and r
 - `evaluation/run_evaluation.py`
 - `evaluation/results/evaluation_results.json`
 - `evaluation/results/evaluation_report.txt`
+
+
+## Latest Evaluation Run
+
+Date: 17 December 2026
+
+### Overall Results
+
+| Metric | Result |
+|---|---:|
+| Total leads | 30 |
+| Successful leads | 30 |
+| Failed leads | 0 |
+| Classification accuracy | 83.33% |
+| Human review accuracy | 83.33% |
+| Hot lead recall | 100% |
+| Average latency | 5.60 seconds |
+| Field extraction accuracy | 90.91% |
+
+### Field Extraction Results
+
+| Field | Accuracy |
+|---|---:|
+| Budget amount | 100% (9/9) |
+| Budget currency | 100% (8/8) |
+| Timeline | 72.73% (8/11) |
+| Decision maker | 100% (5/5) |
+
+### Classification Results
+
+| Category | Precision | Recall | F1-score |
+|---|---:|---:|---:|
+| Hot | 1.00 | 1.00 | 1.00 |
+| Warm | 1.00 | 0.55 | 0.71 |
+| Cold | 0.74 | 1.00 | 0.85 |
+
+Confusion matrix (Hot, Warm, Cold):
+
+[[5, 0, 0],
+ [0, 6, 5],
+ [0, 0, 14]]
+
+### Routing Distribution
+
+- Consultation booking: 5
+- Personalised follow-up: 6
+- Nurture: 15
+- Human review: 4
+
+### Observations
+
+- All 30 synthetic leads were processed successfully.
+- All Hot leads were correctly identified.
+- Warm leads remain the main classification improvement area.
+- Budget and decision-maker extraction performed correctly on all labelled checks.
+- Timeline extraction includes three annotation/normalisation mismatches that require review.
+- Average processing latency was 5.60 seconds.
+
+This evaluation is retained as the current baseline. No further scoring-rule changes were made solely to improve the reported accuracy.

@@ -2,14 +2,14 @@
     "total_leads": 30,
     "successful_leads": 30,
     "failed_leads": 0,
-    "accuracy": 0.7667,
+    "accuracy": 0.8333,
     "human_review_accuracy": 0.8333,
     "hot_lead_recall": 1.0,
-    "average_latency_seconds": 6.779,
+    "average_latency_seconds": 5.6,
     "routing_distribution": {
         "consultation_booking": 5,
-        "personalized_follow_up": 4,
-        "nurture": 17,
+        "personalized_follow_up": 6,
+        "nurture": 15,
         "human_review": 4
     },
     "confusion_matrix": [
@@ -20,8 +20,8 @@
         ],
         [
             0,
-            4,
-            7
+            6,
+            5
         ],
         [
             0,
@@ -43,27 +43,27 @@
         },
         "Warm": {
             "precision": 1.0,
-            "recall": 0.36363636363636365,
-            "f1-score": 0.5333333333333333,
+            "recall": 0.5454545454545454,
+            "f1-score": 0.7058823529411765,
             "support": 11.0
         },
         "Cold": {
-            "precision": 0.6666666666666666,
+            "precision": 0.7368421052631579,
             "recall": 1.0,
-            "f1-score": 0.8,
+            "f1-score": 0.8484848484848485,
             "support": 14.0
         },
-        "accuracy": 0.7666666666666667,
+        "accuracy": 0.8333333333333334,
         "macro avg": {
-            "precision": 0.8888888888888888,
-            "recall": 0.787878787878788,
-            "f1-score": 0.7777777777777777,
+            "precision": 0.912280701754386,
+            "recall": 0.8484848484848485,
+            "f1-score": 0.8514557338086751,
             "support": 30.0
         },
         "weighted avg": {
-            "precision": 0.8444444444444444,
-            "recall": 0.7666666666666667,
-            "f1-score": 0.7355555555555556,
+            "precision": 0.8771929824561404,
+            "recall": 0.8333333333333334,
+            "f1-score": 0.8214497920380274,
             "support": 30.0
         }
     },
@@ -103,14 +103,14 @@
             "predicted_category": "Hot",
             "expected_review": false,
             "predicted_review": false,
-            "score": 80,
+            "score": 70,
             "confidence": 0.95,
             "route": "consultation_booking",
             "qualification": {
                 "customer_name": null,
                 "company": null,
                 "location": null,
-                "business_need": "AI chatbot for our business",
+                "business_need": "AI chatbot for business",
                 "budget_amount": 200000.0,
                 "budget_currency": "INR",
                 "timeline": "immediately",
@@ -119,11 +119,12 @@
                 "phone": null,
                 "missing_information": [
                     "Customer name",
-                    "Email address"
+                    "Email",
+                    "Phone number"
                 ],
                 "clarifying_questions": [
-                    "Could you please provide your name and email address?",
-                    "What specific features or integrations do you need for the AI chatbot?"
+                    "What is your name and preferred contact email?",
+                    "Could you share a few details about the specific features required for the AI chatbot?"
                 ],
                 "extraction_confidence": 0.95
             },
@@ -149,8 +150,8 @@
                     "correct": true
                 }
             },
-            "scoring_reason": "Lead scored 80/100. Business need: 25/25; Budget: 20/20; Timeline: 20/20; Decision-maker: 15/15; Contact completeness: 0/20.",
-            "processing_time_seconds": 7.709,
+            "scoring_reason": "Lead scored 70/100. Business need: 15/25; Budget: 20/20; Timeline: 20/20; Decision-maker: 15/15; Contact completeness: 0/20.",
+            "processing_time_seconds": 12.776,
             "status": "success"
         },
         {
@@ -167,21 +168,21 @@
                 "customer_name": null,
                 "company": null,
                 "location": null,
-                "business_need": "Automated customer support system",
+                "business_need": "An automated customer support system",
                 "budget_amount": 500000.0,
                 "budget_currency": "INR",
-                "timeline": "Within 15 days",
+                "timeline": "15 days",
                 "decision_maker": "yes",
                 "email": null,
                 "phone": null,
                 "missing_information": [
-                    "customer name",
-                    "email",
-                    "phone"
+                    "Customer name",
+                    "Email",
+                    "Phone"
                 ],
                 "clarifying_questions": [
-                    "Could you please share your name and contact email or phone number?",
-                    "Could you provide a few more technical details about your required automated customer support system?"
+                    "Could you please share your name and preferred contact details (email or phone)?",
+                    "What specific features or platforms should the automated customer support system integrate with?"
                 ],
                 "extraction_confidence": 0.95
             },
@@ -198,7 +199,7 @@
                 },
                 "timeline": {
                     "expected": "within 15 days",
-                    "extracted": "Within 15 days",
+                    "extracted": "15 days",
                     "correct": true
                 },
                 "decision_maker": {
@@ -208,7 +209,7 @@
                 }
             },
             "scoring_reason": "Lead scored 80/100. Business need: 25/25; Budget: 20/20; Timeline: 20/20; Decision-maker: 15/15; Contact completeness: 0/20.",
-            "processing_time_seconds": 5.183,
+            "processing_time_seconds": 3.47,
             "status": "success"
         },
         {
@@ -228,18 +229,18 @@
                 "business_need": "AI-powered inventory management solution",
                 "budget_amount": 300000.0,
                 "budget_currency": "INR",
-                "timeline": "Urgent",
+                "timeline": "urgently",
                 "decision_maker": "yes",
                 "email": null,
                 "phone": null,
                 "missing_information": [
-                    "customer name",
-                    "email",
-                    "phone"
+                    "Customer name",
+                    "Email",
+                    "Phone number"
                 ],
                 "clarifying_questions": [
-                    "Could you please provide your name and contact email?",
-                    "What specific features do you need in the AI-powered inventory management solution?"
+                    "What is your name and contact email?",
+                    "Could you provide more specific technical requirements for the inventory management solution?"
                 ],
                 "extraction_confidence": 0.9
             },
@@ -256,7 +257,7 @@
                 },
                 "timeline": {
                     "expected": "urgently",
-                    "extracted": "Urgent",
+                    "extracted": "urgently",
                     "correct": true
                 },
                 "decision_maker": {
@@ -266,7 +267,7 @@
                 }
             },
             "scoring_reason": "Lead scored 80/100. Business need: 25/25; Budget: 20/20; Timeline: 20/20; Decision-maker: 15/15; Contact completeness: 0/20.",
-            "processing_time_seconds": 2.702,
+            "processing_time_seconds": 3.071,
             "status": "success"
         },
         {
@@ -277,7 +278,7 @@
             "expected_review": false,
             "predicted_review": false,
             "score": 80,
-            "confidence": 0.9,
+            "confidence": 0.95,
             "route": "consultation_booking",
             "qualification": {
                 "customer_name": null,
@@ -286,19 +287,19 @@
                 "business_need": "AI automation platform for sales and operations",
                 "budget_amount": 250000.0,
                 "budget_currency": "INR",
-                "timeline": "within 30 days",
+                "timeline": "30 days",
                 "decision_maker": "yes",
                 "email": null,
                 "phone": null,
                 "missing_information": [
-                    "customer_name",
+                    "customer name",
                     "email"
                 ],
                 "clarifying_questions": [
-                    "Could you please share your name and email address so we can contact you?",
-                    "Do you have any specific technical requirements or preferred integrations for the AI automation platform?"
+                    "Could you please share your name and email address so we can follow up?",
+                    "Do you have specific technical requirements for the AI automation platform?"
                 ],
-                "extraction_confidence": 0.9
+                "extraction_confidence": 0.95
             },
             "field_extraction": {
                 "budget_amount": {
@@ -313,7 +314,7 @@
                 },
                 "timeline": {
                     "expected": "within 30 days",
-                    "extracted": "within 30 days",
+                    "extracted": "30 days",
                     "correct": true
                 },
                 "decision_maker": {
@@ -323,7 +324,7 @@
                 }
             },
             "scoring_reason": "Lead scored 80/100. Business need: 25/25; Budget: 20/20; Timeline: 20/20; Decision-maker: 15/15; Contact completeness: 0/20.",
-            "processing_time_seconds": 9.243,
+            "processing_time_seconds": 13.721,
             "status": "success"
         },
         {
@@ -334,13 +335,13 @@
             "expected_review": false,
             "predicted_review": false,
             "score": 80,
-            "confidence": 0.9,
+            "confidence": 0.95,
             "route": "consultation_booking",
             "qualification": {
                 "customer_name": null,
                 "company": null,
                 "location": null,
-                "business_need": "custom AI analytics dashboard",
+                "business_need": "We want a custom AI analytics dashboard for our company.",
                 "budget_amount": 400000.0,
                 "budget_currency": "INR",
                 "timeline": "immediately",
@@ -348,15 +349,15 @@
                 "email": null,
                 "phone": null,
                 "missing_information": [
-                    "customer name",
-                    "email",
-                    "phone"
+                    "Customer name",
+                    "Email address",
+                    "Phone number"
                 ],
                 "clarifying_questions": [
-                    "Could you please share your name and contact email so we can reach you?",
-                    "Could you provide a few more details about the specific metrics or data sources for the AI analytics dashboard?"
+                    "Could you please provide your name and contact details?",
+                    "Do you have any specific technical requirements or preferred tech stack for the AI analytics dashboard?"
                 ],
-                "extraction_confidence": 0.9
+                "extraction_confidence": 0.95
             },
             "field_extraction": {
                 "budget_amount": {
@@ -381,7 +382,7 @@
                 }
             },
             "scoring_reason": "Lead scored 80/100. Business need: 25/25; Budget: 20/20; Timeline: 20/20; Decision-maker: 15/15; Contact completeness: 0/20.",
-            "processing_time_seconds": 14.399,
+            "processing_time_seconds": 2.252,
             "status": "success"
         },
         {
@@ -398,79 +399,77 @@
                 "customer_name": null,
                 "company": null,
                 "location": null,
-                "business_need": "Developing a website for a small business",
+                "business_need": "developing a website for my small business",
                 "budget_amount": null,
                 "budget_currency": null,
-                "timeline": "Next quarter",
+                "timeline": "next quarter",
                 "decision_maker": "unknown",
                 "email": null,
                 "phone": null,
                 "missing_information": [
-                    "Customer name",
-                    "Email",
-                    "Phone",
-                    "Budget amount and currency"
+                    "customer name",
+                    "email",
+                    "budget"
                 ],
                 "clarifying_questions": [
-                    "What specific features or design style do you need for your small business website?",
-                    "Could you share your approximate budget for this project?"
+                    "Could you please share your name and email address?",
+                    "Do you have a specific budget range in mind for the website project?"
                 ],
                 "extraction_confidence": 0.85
             },
             "field_extraction": {
                 "timeline": {
                     "expected": "next quarter",
-                    "extracted": "Next quarter",
+                    "extracted": "next quarter",
                     "correct": true
                 }
             },
             "scoring_reason": "Lead scored 47/100. Business need: 25/25; Budget: 0/20; Timeline: 15/20; Decision-maker: 7/15; Contact completeness: 0/20.",
-            "processing_time_seconds": 7.886,
+            "processing_time_seconds": 5.326,
             "status": "success"
         },
         {
             "id": "W02",
             "type": "warm",
             "expected_category": "Warm",
-            "predicted_category": "Cold",
+            "predicted_category": "Warm",
             "expected_review": false,
             "predicted_review": false,
-            "score": 37,
-            "confidence": 0.95,
-            "route": "nurture",
+            "score": 47,
+            "confidence": 0.9,
+            "route": "personalized_follow_up",
             "qualification": {
                 "customer_name": null,
                 "company": null,
                 "location": null,
-                "business_need": "We need a mobile application for managing customer orders.",
+                "business_need": "Mobile application for managing customer orders",
                 "budget_amount": null,
                 "budget_currency": null,
-                "timeline": "next two months",
+                "timeline": "Next two months",
                 "decision_maker": "unknown",
                 "email": null,
                 "phone": null,
                 "missing_information": [
-                    "customer_name",
-                    "budget_amount",
-                    "budget_currency",
-                    "email",
-                    "phone"
+                    "Customer name",
+                    "Email address",
+                    "Phone number",
+                    "Budget amount and currency"
                 ],
                 "clarifying_questions": [
-                    "What is your estimated budget for this mobile application project?",
-                    "Could you please share your contact details and company name?"
+                    "What platform (iOS, Android, or both) do you want the mobile application built for?",
+                    "What is your estimated budget for this project?"
                 ],
-                "extraction_confidence": 0.95
+                "extraction_confidence": 0.9
             },
             "field_extraction": {
                 "timeline": {
                     "expected": "next two months",
-                    "extracted": "next two months",
+                    "extracted": "Next two months",
                     "correct": true
                 }
             },
-            "scoring_reason": "Lead scored 37/100. Business need: 25/25; Budget: 0/20; Timeline: 5/20; Decision-maker: 7/15; Contact completeness: 0/20.",
-            "processing_time_seconds": 5.446,
+            "scoring_reason": "Lead scored 47/100. Business need: 25/25; Budget: 0/20; Timeline: 15/20; Decision-maker: 7/15; Contact completeness: 0/20.",
+            "processing_time_seconds": 5.893,
             "status": "success"
         },
         {
@@ -487,7 +486,7 @@
                 "customer_name": null,
                 "company": null,
                 "location": null,
-                "business_need": "Explore AI automation for the sales department",
+                "business_need": "AI automation for sales department",
                 "budget_amount": null,
                 "budget_currency": null,
                 "timeline": null,
@@ -495,33 +494,32 @@
                 "email": null,
                 "phone": null,
                 "missing_information": [
-                    "Customer name",
-                    "Company name",
-                    "Email",
-                    "Budget",
-                    "Timeline"
+                    "customer_name",
+                    "budget",
+                    "timeline",
+                    "contact_details"
                 ],
                 "clarifying_questions": [
-                    "What specific sales processes are you looking to automate with AI?",
-                    "Do you have a target timeframe for implementing this solution?"
+                    "What is your expected timeline for implementing AI automation?",
+                    "Could you share your approximate budget range once internal discussions conclude?"
                 ],
                 "extraction_confidence": 0.9
             },
             "field_extraction": {},
             "scoring_reason": "Lead scored 32/100. Business need: 25/25; Budget: 0/20; Timeline: 0/20; Decision-maker: 7/15; Contact completeness: 0/20.",
-            "processing_time_seconds": 9.004,
+            "processing_time_seconds": 20.73,
             "status": "success"
         },
         {
             "id": "W04",
             "type": "warm",
             "expected_category": "Warm",
-            "predicted_category": "Cold",
+            "predicted_category": "Warm",
             "expected_review": false,
             "predicted_review": false,
-            "score": 27,
+            "score": 45,
             "confidence": 0.85,
-            "route": "nurture",
+            "route": "personalized_follow_up",
             "qualification": {
                 "customer_name": null,
                 "company": null,
@@ -529,32 +527,31 @@
                 "business_need": "Considering a CRM system",
                 "budget_amount": null,
                 "budget_currency": null,
-                "timeline": "within three months",
-                "decision_maker": "unknown",
+                "timeline": "Within three months",
+                "decision_maker": "yes",
                 "email": null,
                 "phone": null,
                 "missing_information": [
                     "Customer name",
                     "Company name",
-                    "Budget amount",
-                    "Email",
-                    "Phone number"
+                    "Email address",
+                    "Budget amount"
                 ],
                 "clarifying_questions": [
-                    "What is your company name and budget for the CRM system?",
-                    "Could you please share your contact email or phone number?"
+                    "Could you please share your company name and budget for the CRM system?",
+                    "What are your specific requirements or features needed for the CRM?"
                 ],
                 "extraction_confidence": 0.85
             },
             "field_extraction": {
                 "timeline": {
                     "expected": "within three months",
-                    "extracted": "within three months",
+                    "extracted": "Within three months",
                     "correct": true
                 }
             },
-            "scoring_reason": "Lead scored 27/100. Business need: 15/25; Budget: 0/20; Timeline: 5/20; Decision-maker: 7/15; Contact completeness: 0/20.",
-            "processing_time_seconds": 10.45,
+            "scoring_reason": "Lead scored 45/100. Business need: 15/25; Budget: 0/20; Timeline: 15/20; Decision-maker: 15/15; Contact completeness: 0/20.",
+            "processing_time_seconds": 6.554,
             "status": "success"
         },
         {
@@ -565,7 +562,7 @@
             "expected_review": false,
             "predicted_review": false,
             "score": 32,
-            "confidence": 0.95,
+            "confidence": 0.85,
             "route": "nurture",
             "qualification": {
                 "customer_name": null,
@@ -580,20 +577,20 @@
                 "phone": null,
                 "missing_information": [
                     "Customer name",
-                    "Company",
-                    "Budget amount",
+                    "Company name",
+                    "Budget",
                     "Timeline",
                     "Email and phone number"
                 ],
                 "clarifying_questions": [
-                    "Could you share your company name and contact details so we can send the requested reporting solution information?",
-                    "Do you have a specific timeline or feature set in mind for the AI reporting solution?"
+                    "What specific features do you need in the AI-powered reporting solution?",
+                    "Could you share your contact details and an estimated budget for this project?"
                 ],
-                "extraction_confidence": 0.95
+                "extraction_confidence": 0.85
             },
             "field_extraction": {},
             "scoring_reason": "Lead scored 32/100. Business need: 25/25; Budget: 0/20; Timeline: 0/20; Decision-maker: 7/15; Contact completeness: 0/20.",
-            "processing_time_seconds": 8.336,
+            "processing_time_seconds": 1.636,
             "status": "success"
         },
         {
@@ -603,14 +600,14 @@
             "predicted_category": "Cold",
             "expected_review": false,
             "predicted_review": false,
-            "score": 22,
-            "confidence": 0.8,
+            "score": 32,
+            "confidence": 0.9,
             "route": "nurture",
             "qualification": {
                 "customer_name": null,
                 "company": null,
                 "location": null,
-                "business_need": "AI services information",
+                "business_need": "Inquiring about AI services offered.",
                 "budget_amount": null,
                 "budget_currency": null,
                 "timeline": null,
@@ -618,21 +615,22 @@
                 "email": null,
                 "phone": null,
                 "missing_information": [
-                    "Customer name",
-                    "Specific business requirement",
-                    "Budget",
-                    "Timeline",
-                    "Contact information"
+                    "customer_name",
+                    "company",
+                    "budget_amount",
+                    "timeline",
+                    "email",
+                    "phone"
                 ],
                 "clarifying_questions": [
-                    "What specific use cases or problems are you hoping to solve with AI?",
+                    "What specific use cases or problems are you looking to solve with AI?",
                     "Do you have a target timeline or budget in mind for this initiative?"
                 ],
-                "extraction_confidence": 0.8
+                "extraction_confidence": 0.9
             },
             "field_extraction": {},
-            "scoring_reason": "Lead scored 22/100. Business need: 15/25; Budget: 0/20; Timeline: 0/20; Decision-maker: 7/15; Contact completeness: 0/20.",
-            "processing_time_seconds": 8.139,
+            "scoring_reason": "Lead scored 32/100. Business need: 25/25; Budget: 0/20; Timeline: 0/20; Decision-maker: 7/15; Contact completeness: 0/20.",
+            "processing_time_seconds": 1.433,
             "status": "success"
         },
         {
@@ -643,7 +641,7 @@
             "expected_review": false,
             "predicted_review": false,
             "score": 32,
-            "confidence": 0.95,
+            "confidence": 0.9,
             "route": "nurture",
             "qualification": {
                 "customer_name": null,
@@ -657,15 +655,17 @@
                 "email": null,
                 "phone": null,
                 "missing_information": [
-                    "customer name",
+                    "customer_name",
+                    "business_requirement_details",
                     "budget",
-                    "timeline"
+                    "timeline",
+                    "contact_information"
                 ],
                 "clarifying_questions": [
-                    "What specific technology areas are you exploring?",
-                    "Do you anticipate having a project timeline in the future?"
+                    "What specific technology areas are you currently exploring?",
+                    "Do you anticipate having a project or timeline in the future?"
                 ],
-                "extraction_confidence": 0.95
+                "extraction_confidence": 0.9
             },
             "field_extraction": {
                 "timeline": {
@@ -675,7 +675,7 @@
                 }
             },
             "scoring_reason": "Lead scored 32/100. Business need: 25/25; Budget: 0/20; Timeline: 0/20; Decision-maker: 7/15; Contact completeness: 0/20.",
-            "processing_time_seconds": 1.465,
+            "processing_time_seconds": 2.866,
             "status": "success"
         },
         {
@@ -692,34 +692,35 @@
                 "customer_name": null,
                 "company": null,
                 "location": null,
-                "business_need": "website",
+                "business_need": "Building a website",
                 "budget_amount": null,
                 "budget_currency": null,
-                "timeline": "sometime next year",
+                "timeline": "Sometime next year",
                 "decision_maker": "unknown",
                 "email": null,
                 "phone": null,
                 "missing_information": [
-                    "customer_name",
-                    "budget_amount",
-                    "email",
-                    "phone"
+                    "Customer name",
+                    "Email",
+                    "Phone number",
+                    "Budget",
+                    "Specific scope of requirements"
                 ],
                 "clarifying_questions": [
-                    "What are the specific features and goals for the website?",
-                    "Do you have a preliminary budget range in mind?"
+                    "Could you share a bit more about the specific goals or features you envision for the website?",
+                    "Do you have a preferred timeframe within next year for starting this project?"
                 ],
                 "extraction_confidence": 0.8
             },
             "field_extraction": {
                 "timeline": {
                     "expected": "next year",
-                    "extracted": "sometime next year",
+                    "extracted": "Sometime next year",
                     "correct": false
                 }
             },
             "scoring_reason": "Lead scored 32/100. Business need: 15/25; Budget: 0/20; Timeline: 10/20; Decision-maker: 7/15; Contact completeness: 0/20.",
-            "processing_time_seconds": 9.743,
+            "processing_time_seconds": 1.638,
             "status": "success"
         },
         {
@@ -751,13 +752,13 @@
                 ],
                 "clarifying_questions": [
                     "What specific technology services or solutions are you looking for?",
-                    "Do you have a particular project or timeline in mind?"
+                    "Do you have a project in mind that you would like to discuss?"
                 ],
                 "extraction_confidence": 0.95
             },
             "field_extraction": {},
             "scoring_reason": "Lead scored 32/100. Business need: 25/25; Budget: 0/20; Timeline: 0/20; Decision-maker: 7/15; Contact completeness: 0/20.",
-            "processing_time_seconds": 18.881,
+            "processing_time_seconds": 1.433,
             "status": "success"
         },
         {
@@ -768,7 +769,7 @@
             "expected_review": false,
             "predicted_review": false,
             "score": 32,
-            "confidence": 0.9,
+            "confidence": 0.95,
             "route": "nurture",
             "qualification": {
                 "customer_name": null,
@@ -782,17 +783,20 @@
                 "email": null,
                 "phone": null,
                 "missing_information": [
-                    "Customer name",
-                    "Business requirement"
+                    "customer_name",
+                    "email",
+                    "budget",
+                    "timeline"
                 ],
                 "clarifying_questions": [
-                    "Do you anticipate having any business requirements for AI tools in the future?"
+                    "Are you planning to transition this research into a business project in the future?",
+                    "What specific AI tools or capabilities are you currently researching?"
                 ],
-                "extraction_confidence": 0.9
+                "extraction_confidence": 0.95
             },
             "field_extraction": {},
             "scoring_reason": "Lead scored 32/100. Business need: 25/25; Budget: 0/20; Timeline: 0/20; Decision-maker: 7/15; Contact completeness: 0/20.",
-            "processing_time_seconds": 1.242,
+            "processing_time_seconds": 5.127,
             "status": "success"
         },
         {
@@ -817,22 +821,22 @@
                 "email": null,
                 "phone": null,
                 "missing_information": [
-                    "Customer name",
-                    "Email",
-                    "Phone number",
-                    "Specific app requirements",
-                    "Budget",
-                    "Timeline"
+                    "customer name",
+                    "email",
+                    "phone",
+                    "budget",
+                    "timeline",
+                    "specific application requirements"
                 ],
                 "clarifying_questions": [
-                    "What specific features do you need in the app?",
-                    "What is your budget and expected timeline for this project?"
+                    "What kind of application are you looking to build?",
+                    "Could you please share your contact details and preferred timeline?"
                 ],
                 "extraction_confidence": 0.9
             },
             "field_extraction": {},
             "scoring_reason": "Lead scored 22/100. Business need: 15/25; Budget: 0/20; Timeline: 0/20; Decision-maker: 7/15; Contact completeness: 0/20.",
-            "processing_time_seconds": 6.567,
+            "processing_time_seconds": 7.98,
             "status": "success"
         },
         {
@@ -857,22 +861,22 @@
                 "email": null,
                 "phone": null,
                 "missing_information": [
-                    "specific requirements",
-                    "budget amount",
-                    "timeline",
                     "customer name",
+                    "specific requirements",
+                    "budget",
+                    "timeline",
                     "email",
                     "phone"
                 ],
                 "clarifying_questions": [
-                    "What specific processes are you looking to automate?",
-                    "Do you have a target timeline in mind for this project?"
+                    "What specific processes or workflows are you looking to automate?",
+                    "Do you have a target timeline for when you would like this implemented?"
                 ],
                 "extraction_confidence": 0.9
             },
             "field_extraction": {},
             "scoring_reason": "Lead scored 22/100. Business need: 15/25; Budget: 0/20; Timeline: 0/20; Decision-maker: 7/15; Contact completeness: 0/20.",
-            "processing_time_seconds": 6.59,
+            "processing_time_seconds": 1.638,
             "status": "success"
         },
         {
@@ -881,15 +885,15 @@
             "expected_category": "Cold",
             "predicted_category": "Cold",
             "expected_review": true,
-            "predicted_review": false,
-            "score": 32,
-            "confidence": 0.8,
-            "route": "nurture",
+            "predicted_review": true,
+            "score": 22,
+            "confidence": 0.5,
+            "route": "human_review",
             "qualification": {
                 "customer_name": null,
                 "company": null,
                 "location": null,
-                "business_need": "Interested in your services.",
+                "business_need": "Interested in services",
                 "budget_amount": null,
                 "budget_currency": null,
                 "timeline": null,
@@ -897,21 +901,21 @@
                 "email": null,
                 "phone": null,
                 "missing_information": [
-                    "Customer name",
-                    "Specific business requirement",
-                    "Budget",
-                    "Timeline",
-                    "Contact information"
+                    "customer name",
+                    "specific business requirements",
+                    "budget",
+                    "timeline",
+                    "contact information"
                 ],
                 "clarifying_questions": [
-                    "Could you please specify which of our services you are interested in?",
-                    "What is your expected timeline and budget for this project?"
+                    "What specific services are you interested in?",
+                    "Could you please share your contact details and project requirements?"
                 ],
-                "extraction_confidence": 0.8
+                "extraction_confidence": 0.5
             },
             "field_extraction": {},
-            "scoring_reason": "Lead scored 32/100. Business need: 25/25; Budget: 0/20; Timeline: 0/20; Decision-maker: 7/15; Contact completeness: 0/20.",
-            "processing_time_seconds": 1.601,
+            "scoring_reason": "Lead scored 22/100. Business need: 15/25; Budget: 0/20; Timeline: 0/20; Decision-maker: 7/15; Contact completeness: 0/20.",
+            "processing_time_seconds": 1.434,
             "status": "success"
         },
         {
@@ -922,7 +926,7 @@
             "expected_review": false,
             "predicted_review": false,
             "score": 22,
-            "confidence": 0.95,
+            "confidence": 0.9,
             "route": "nurture",
             "qualification": {
                 "customer_name": null,
@@ -938,15 +942,14 @@
                 "missing_information": [
                     "Customer name",
                     "Budget amount",
-                    "Expected project timeline",
-                    "Specific software requirements",
-                    "Email and phone number"
+                    "Timeline",
+                    "Specific software requirements"
                 ],
                 "clarifying_questions": [
                     "What specific type of software or features do you need?",
-                    "Do you have an estimated budget and target timeline in mind?"
+                    "What is your expected budget and timeline for this project?"
                 ],
-                "extraction_confidence": 0.95
+                "extraction_confidence": 0.9
             },
             "field_extraction": {
                 "budget_amount": {
@@ -961,7 +964,7 @@
                 }
             },
             "scoring_reason": "Lead scored 22/100. Business need: 15/25; Budget: 0/20; Timeline: 0/20; Decision-maker: 7/15; Contact completeness: 0/20.",
-            "processing_time_seconds": 3.351,
+            "processing_time_seconds": 5.736,
             "status": "success"
         },
         {
@@ -970,15 +973,15 @@
             "expected_category": "Cold",
             "predicted_category": "Cold",
             "expected_review": true,
-            "predicted_review": true,
-            "score": 32,
-            "confidence": 0.5,
-            "route": "human_review",
+            "predicted_review": false,
+            "score": 22,
+            "confidence": 0.9,
+            "route": "nurture",
             "qualification": {
                 "customer_name": null,
                 "company": null,
                 "location": null,
-                "business_need": "Technology assistance for company",
+                "business_need": "Help with technology",
                 "budget_amount": null,
                 "budget_currency": null,
                 "timeline": null,
@@ -986,23 +989,22 @@
                 "email": null,
                 "phone": null,
                 "missing_information": [
-                    "customer_name",
-                    "company",
-                    "business_need details",
-                    "budget",
-                    "timeline",
-                    "email",
-                    "phone"
+                    "Customer name",
+                    "Company name",
+                    "Specific technology requirements",
+                    "Budget",
+                    "Timeline",
+                    "Contact information"
                 ],
                 "clarifying_questions": [
-                    "What specific technology services or solutions are you looking for?",
-                    "Could you share your contact details and preferred timeline for this project?"
+                    "Could you please specify what technology services or solutions your company is looking for?",
+                    "What is your expected timeline and budget for this project?"
                 ],
-                "extraction_confidence": 0.5
+                "extraction_confidence": 0.9
             },
             "field_extraction": {},
-            "scoring_reason": "Lead scored 32/100. Business need: 25/25; Budget: 0/20; Timeline: 0/20; Decision-maker: 7/15; Contact completeness: 0/20.",
-            "processing_time_seconds": 1.273,
+            "scoring_reason": "Lead scored 22/100. Business need: 15/25; Budget: 0/20; Timeline: 0/20; Decision-maker: 7/15; Contact completeness: 0/20.",
+            "processing_time_seconds": 6.755,
             "status": "success"
         },
         {
@@ -1019,7 +1021,7 @@
                 "customer_name": null,
                 "company": null,
                 "location": null,
-                "business_need": "AI chatbot for our company",
+                "business_need": "We need an AI chatbot for our company.",
                 "budget_amount": 200000.0,
                 "budget_currency": "INR",
                 "timeline": null,
@@ -1028,61 +1030,11 @@
                 "phone": null,
                 "missing_information": [
                     "Customer name",
-                    "Email",
-                    "Phone number",
-                    "Expected project timeline"
-                ],
-                "clarifying_questions": [
-                    "Could you please share your name and contact details?",
-                    "What is your expected timeline for implementing the AI chatbot?"
-                ],
-                "extraction_confidence": 0.95
-            },
-            "field_extraction": {
-                "budget_amount": {
-                    "expected": 200000,
-                    "extracted": 200000.0,
-                    "correct": true
-                },
-                "budget_currency": {
-                    "expected": "INR",
-                    "extracted": "INR",
-                    "correct": true
-                }
-            },
-            "scoring_reason": "Lead scored 52/100. Business need: 25/25; Budget: 20/20; Timeline: 0/20; Decision-maker: 7/15; Contact completeness: 0/20.",
-            "processing_time_seconds": 4.489,
-            "status": "success"
-        },
-        {
-            "id": "D02",
-            "type": "duplicate",
-            "expected_category": "Warm",
-            "predicted_category": "Warm",
-            "expected_review": false,
-            "predicted_review": false,
-            "score": 52,
-            "confidence": 0.95,
-            "route": "personalized_follow_up",
-            "qualification": {
-                "customer_name": null,
-                "company": null,
-                "location": null,
-                "business_need": "AI chatbot for our company",
-                "budget_amount": 200000.0,
-                "budget_currency": "INR",
-                "timeline": null,
-                "decision_maker": "unknown",
-                "email": null,
-                "phone": null,
-                "missing_information": [
-                    "Customer name",
-                    "Email",
-                    "Phone number",
+                    "Email address",
                     "Timeline"
                 ],
                 "clarifying_questions": [
-                    "What specific features or integrations do you need for the AI chatbot?",
+                    "What is your name and email address?",
                     "What is your expected timeline for this project?"
                 ],
                 "extraction_confidence": 0.95
@@ -1100,7 +1052,56 @@
                 }
             },
             "scoring_reason": "Lead scored 52/100. Business need: 25/25; Budget: 20/20; Timeline: 0/20; Decision-maker: 7/15; Contact completeness: 0/20.",
-            "processing_time_seconds": 1.919,
+            "processing_time_seconds": 3.283,
+            "status": "success"
+        },
+        {
+            "id": "D02",
+            "type": "duplicate",
+            "expected_category": "Warm",
+            "predicted_category": "Warm",
+            "expected_review": false,
+            "predicted_review": false,
+            "score": 52,
+            "confidence": 0.95,
+            "route": "personalized_follow_up",
+            "qualification": {
+                "customer_name": null,
+                "company": null,
+                "location": null,
+                "business_need": "We need an AI chatbot for our company.",
+                "budget_amount": 200000.0,
+                "budget_currency": "INR",
+                "timeline": null,
+                "decision_maker": "unknown",
+                "email": null,
+                "phone": null,
+                "missing_information": [
+                    "Customer name",
+                    "Email",
+                    "Phone number",
+                    "Expected project timeline"
+                ],
+                "clarifying_questions": [
+                    "What specific features do you need the AI chatbot to have?",
+                    "What is your expected timeline for this project?"
+                ],
+                "extraction_confidence": 0.95
+            },
+            "field_extraction": {
+                "budget_amount": {
+                    "expected": 200000,
+                    "extracted": 200000.0,
+                    "correct": true
+                },
+                "budget_currency": {
+                    "expected": "INR",
+                    "extracted": "INR",
+                    "correct": true
+                }
+            },
+            "scoring_reason": "Lead scored 52/100. Business need: 25/25; Budget: 20/20; Timeline: 0/20; Decision-maker: 7/15; Contact completeness: 0/20.",
+            "processing_time_seconds": 9.414,
             "status": "success"
         },
         {
@@ -1111,7 +1112,7 @@
             "expected_review": false,
             "predicted_review": false,
             "score": 42,
-            "confidence": 0.85,
+            "confidence": 0.95,
             "route": "personalized_follow_up",
             "qualification": {
                 "customer_name": null,
@@ -1125,15 +1126,16 @@
                 "email": null,
                 "phone": null,
                 "missing_information": [
-                    "Customer name",
-                    "Email address",
-                    "Project timeline"
+                    "customer_name",
+                    "email",
+                    "phone",
+                    "timeline"
                 ],
                 "clarifying_questions": [
-                    "Could you please share your name and email address so we can reach you?",
-                    "What is your expected timeline for the AI chatbot project?"
+                    "Could you please share your name and contact email or phone number?",
+                    "What is your expected timeline for implementing the AI chatbot?"
                 ],
-                "extraction_confidence": 0.85
+                "extraction_confidence": 0.95
             },
             "field_extraction": {
                 "budget_amount": {
@@ -1148,7 +1150,7 @@
                 }
             },
             "scoring_reason": "Lead scored 42/100. Business need: 15/25; Budget: 20/20; Timeline: 0/20; Decision-maker: 7/15; Contact completeness: 0/20.",
-            "processing_time_seconds": 5.173,
+            "processing_time_seconds": 4.505,
             "status": "success"
         },
         {
@@ -1159,13 +1161,13 @@
             "expected_review": true,
             "predicted_review": true,
             "score": 32,
-            "confidence": 0.95,
+            "confidence": 0.9,
             "route": "human_review",
             "qualification": {
                 "customer_name": null,
                 "company": null,
                 "location": null,
-                "business_need": "file a formal complaint about service",
+                "business_need": "Formal complaint about service",
                 "budget_amount": null,
                 "budget_currency": null,
                 "timeline": null,
@@ -1176,17 +1178,16 @@
                     "customer_name",
                     "email",
                     "phone",
-                    "details of the complaint"
+                    "business_requirement_details"
                 ],
                 "clarifying_questions": [
-                    "Could you please provide your contact details?",
-                    "Could you share more details regarding the nature of your complaint?"
+                    "Could you please provide more details regarding the nature of your complaint?"
                 ],
-                "extraction_confidence": 0.95
+                "extraction_confidence": 0.9
             },
             "field_extraction": {},
             "scoring_reason": "Lead scored 32/100. Business need: 25/25; Budget: 0/20; Timeline: 0/20; Decision-maker: 7/15; Contact completeness: 0/20.",
-            "processing_time_seconds": 6.228,
+            "processing_time_seconds": 3.436,
             "status": "success"
         },
         {
@@ -1211,20 +1212,20 @@
                 "email": null,
                 "phone": null,
                 "missing_information": [
-                    "customer_name",
-                    "email",
-                    "budget_amount",
-                    "timeline"
+                    "Customer name",
+                    "Email address",
+                    "Budget",
+                    "Timeline"
                 ],
                 "clarifying_questions": [
-                    "What specific features or use cases do you need for the AI platform?",
+                    "Could you provide more specific details about the requirements for the AI platform?",
                     "What is your expected timeline and budget for this project?"
                 ],
                 "extraction_confidence": 0.95
             },
             "field_extraction": {},
             "scoring_reason": "Lead scored 22/100. Business need: 15/25; Budget: 0/20; Timeline: 0/20; Decision-maker: 7/15; Contact completeness: 0/20.",
-            "processing_time_seconds": 9.575,
+            "processing_time_seconds": 7.625,
             "status": "success"
         },
         {
@@ -1234,43 +1235,8 @@
             "predicted_category": "Cold",
             "expected_review": true,
             "predicted_review": true,
-            "score": 32,
-            "confidence": 0.5,
-            "route": "human_review",
-            "qualification": {
-                "customer_name": null,
-                "company": null,
-                "location": null,
-                "business_need": "Legal action threat regarding an unresolved issue",
-                "budget_amount": null,
-                "budget_currency": null,
-                "timeline": null,
-                "decision_maker": "unknown",
-                "email": null,
-                "phone": null,
-                "missing_information": [
-                    "Customer name",
-                    "Company",
-                    "Contact details",
-                    "Specific business requirement"
-                ],
-                "clarifying_questions": [],
-                "extraction_confidence": 0.5
-            },
-            "field_extraction": {},
-            "scoring_reason": "Lead scored 32/100. Business need: 25/25; Budget: 0/20; Timeline: 0/20; Decision-maker: 7/15; Contact completeness: 0/20.",
-            "processing_time_seconds": 6.913,
-            "status": "success"
-        },
-        {
-            "id": "S04",
-            "type": "sensitive",
-            "expected_category": "Cold",
-            "predicted_category": "Cold",
-            "expected_review": true,
-            "predicted_review": true,
             "score": 7,
-            "confidence": 0.95,
+            "confidence": 1.0,
             "route": "human_review",
             "qualification": {
                 "customer_name": null,
@@ -1286,17 +1252,53 @@
                 "missing_information": [
                     "Customer name",
                     "Business requirement",
+                    "Budget",
+                    "Timeline",
+                    "Contact information"
+                ],
+                "clarifying_questions": [],
+                "extraction_confidence": 1.0
+            },
+            "field_extraction": {},
+            "scoring_reason": "Lead scored 7/100. Business need: 0/25; Budget: 0/20; Timeline: 0/20; Decision-maker: 7/15; Contact completeness: 0/20.",
+            "processing_time_seconds": 7.64,
+            "status": "success"
+        },
+        {
+            "id": "S04",
+            "type": "sensitive",
+            "expected_category": "Cold",
+            "predicted_category": "Cold",
+            "expected_review": true,
+            "predicted_review": true,
+            "score": 32,
+            "confidence": 0.95,
+            "route": "human_review",
+            "qualification": {
+                "customer_name": null,
+                "company": null,
+                "location": null,
+                "business_need": "Wants to speak with a human representative",
+                "budget_amount": null,
+                "budget_currency": null,
+                "timeline": null,
+                "decision_maker": "unknown",
+                "email": null,
+                "phone": null,
+                "missing_information": [
+                    "Customer name",
+                    "Business requirement or service needed",
                     "Contact details"
                 ],
                 "clarifying_questions": [
-                    "Could you please share your specific business requirements?",
-                    "How would you prefer we contact you?"
+                    "What specific service or assistance do you need?",
+                    "Could you please provide your contact details so we can connect you with the right team?"
                 ],
                 "extraction_confidence": 0.95
             },
             "field_extraction": {},
-            "scoring_reason": "Lead scored 7/100. Business need: 0/25; Budget: 0/20; Timeline: 0/20; Decision-maker: 7/15; Contact completeness: 0/20.",
-            "processing_time_seconds": 17.402,
+            "scoring_reason": "Lead scored 32/100. Business need: 25/25; Budget: 0/20; Timeline: 0/20; Decision-maker: 7/15; Contact completeness: 0/20.",
+            "processing_time_seconds": 1.163,
             "status": "success"
         },
         {
@@ -1313,7 +1315,7 @@
                 "customer_name": null,
                 "company": null,
                 "location": null,
-                "business_need": "web development and possibly AI integration",
+                "business_need": "web development and possibly AI services",
                 "budget_amount": null,
                 "budget_currency": null,
                 "timeline": null,
@@ -1321,22 +1323,22 @@
                 "email": null,
                 "phone": null,
                 "missing_information": [
-                    "customer name",
+                    "customer_name",
                     "email",
                     "phone",
-                    "specific business requirements",
+                    "specific business requirement",
                     "budget",
                     "timeline"
                 ],
                 "clarifying_questions": [
-                    "What specific features or functionality do you need for your website and AI project?",
+                    "Could you provide more details about your specific requirements for the web or AI project?",
                     "What is your expected timeline and budget for this project?"
                 ],
                 "extraction_confidence": 0.8
             },
             "field_extraction": {},
             "scoring_reason": "Lead scored 32/100. Business need: 25/25; Budget: 0/20; Timeline: 0/20; Decision-maker: 7/15; Contact completeness: 0/20.",
-            "processing_time_seconds": 1.269,
+            "processing_time_seconds": 1.435,
             "status": "success"
         },
         {
@@ -1347,13 +1349,13 @@
             "expected_review": true,
             "predicted_review": false,
             "score": 32,
-            "confidence": 0.9,
+            "confidence": 0.95,
             "route": "nurture",
             "qualification": {
                 "customer_name": null,
                 "company": null,
                 "location": null,
-                "business_need": "We need a system for our business",
+                "business_need": "A system for our business",
                 "budget_amount": null,
                 "budget_currency": null,
                 "timeline": null,
@@ -1361,23 +1363,23 @@
                 "email": null,
                 "phone": null,
                 "missing_information": [
-                    "customer name",
-                    "company name",
-                    "specific business requirement",
-                    "budget",
+                    "customer_name",
+                    "company",
+                    "budget_amount",
                     "timeline",
                     "email",
-                    "phone"
+                    "phone",
+                    "specific business requirements"
                 ],
                 "clarifying_questions": [
-                    "What specific type of system does your business require?",
-                    "Could you provide your contact details and preferred timeline?"
+                    "What specific type of system does your business need?",
+                    "What is your expected timeline and budget for this project?"
                 ],
-                "extraction_confidence": 0.9
+                "extraction_confidence": 0.95
             },
             "field_extraction": {},
             "scoring_reason": "Lead scored 32/100. Business need: 25/25; Budget: 0/20; Timeline: 0/20; Decision-maker: 7/15; Contact completeness: 0/20.",
-            "processing_time_seconds": 7.544,
+            "processing_time_seconds": 11.056,
             "status": "success"
         },
         {
@@ -1403,21 +1405,22 @@
                 "phone": null,
                 "missing_information": [
                     "customer_name",
-                    "business_requirement_details",
-                    "budget",
+                    "company",
+                    "location",
+                    "budget_amount",
                     "timeline",
                     "email",
                     "phone"
                 ],
                 "clarifying_questions": [
-                    "Could you please specify which of our services you are interested in?",
-                    "What is your expected timeline and budget for this project?"
+                    "What specific services are you interested in?",
+                    "Could you provide your contact details and company name so we can assist you better?"
                 ],
                 "extraction_confidence": 0.8
             },
             "field_extraction": {},
             "scoring_reason": "Lead scored 32/100. Business need: 25/25; Budget: 0/20; Timeline: 0/20; Decision-maker: 7/15; Contact completeness: 0/20.",
-            "processing_time_seconds": 3.652,
+            "processing_time_seconds": 6.964,
             "status": "success"
         }
     ]
