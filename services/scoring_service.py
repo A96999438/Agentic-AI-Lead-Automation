@@ -1,3 +1,4 @@
+import re
 
 from app.schemas import QualificationData, LeadScoreResult
 
@@ -115,42 +116,79 @@ def score_contact_completeness(qualification: QualificationData):
     return points, signals
 
 
-def check_human_review(qualification: QualificationData, message: str):
-    """Identify messages that should be handled by a human."""
 
-    text = message.lower()
+def check_human_review(
+    qualification: QualificationData,
+    message: str
+):
+    """Identify complaints, legal threats and human assistance requests."""
 
-    sensitive_signals = [
-        "complaint",
-        "legal action",
-        "lawyer",
-        "lawsuit",
-        "sue your company",
-        "fraud",
-        "abusive",
-        "harassment",
-        "report your company",
-        "speak to a human",
-        "talk to a human",
-        "human agent",
-        "human representative"
-    ]
+    text = message.lower().strip()
 
-    matched_signals = [
-        signal for signal in sensitive_signals
-        if signal in text
-    ]
+    sensitive_patterns = {
+        "complaint": [
+            r"\bcomplaint\b",
+            r"\bfile a complaint\b",
+            r"\bformal complaint\b",
+            r"\bi want to complain\b",
+            r"\bregister a complaint\b"
+        ],
+        "legal threat": [
+            r"\blegal action\b",
+            r"\btake legal action\b",
+            r"\bsue\b",
+            r"\blawsuit\b",
+            r"\blawyer\b",
+            r"\battorney\b",
+            r"\blegal notice\b",
+            r"\bgo to court\b"
+        ],
+        "fraud allegation": [
+            r"\bfraud\b",
+            r"\bscam\b",
+            r"\bcheated me\b",
+            r"\bcheating\b"
+        ],
+        "harassment or abuse": [
+            r"\bharassment\b",
+            r"\bharass\b",
+            r"\babusive\b",
+            r"\babuse\b",
+            r"\bthreatening me\b"
+        ],
+        "human assistance request": [
+            r"\bspeak to a human\b",
+            r"\btalk to a human\b",
+            r"\bspeak with a human\b",
+            r"\btalk with a human\b",
+            r"\bspeak to a person\b",
+            r"\btalk to a person\b",
+            r"\breal person\b",
+            r"\bhuman agent\b",
+            r"\bhuman representative\b",
+            r"\bspeak to someone\b",
+            r"\btalk to someone\b",
+            r"\bconnect me to a person\b"
+        ]
+    }
 
-    if matched_signals:
+    matched_categories = []
+
+    for category, patterns in sensitive_patterns.items():
+        if any(re.search(pattern, text) for pattern in patterns):
+            matched_categories.append(category)
+
+    if matched_categories:
         return True, (
             "Sensitive message or explicit human assistance request: "
-            + ", ".join(matched_signals)
+            + ", ".join(matched_categories)
         )
 
     if qualification.extraction_confidence < 0.6:
         return True, "AI qualification confidence is below 0.60"
 
     return False, None
+
 
 
 def score_lead(
