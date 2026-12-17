@@ -1,0 +1,59 @@
+
+agents/
+  agents\qualification_agent.py
+
+app/
+  app\config.py
+  app\database.py
+  app\main.py
+  app\models.py
+  app\schemas.py
+
+docs/
+  docs\system_architecture.md
+  docs\system_architecture.png
+  docs\workflow_diagram.md
+  docs\workflow_diagram.png
+
+evaluation/
+  evaluation\crm_evaluation.py
+  evaluation\dataset.py
+  evaluation\expected_routes.py
+  evaluation\FINAL_EVALUATION_REPORT.md
+  evaluation\run_evaluation.py
+  evaluation\results\consolidated_evaluation_report.txt
+  evaluation\results\consolidated_evaluation_results.json
+  evaluation\results\evaluation_report.txt
+  evaluation\results\evaluation_results.json
+
+prompts/
+  prompts\qualification_v1.txt
+  prompts\qualification_v2_addendum.txt
+
+services/
+  services\follow_up_service.py
+  services\lead_service.py
+  services\routing_service.py
+  services\scoring_service.py
+  services\status_service.py
+
+tests/
+  tests\manual_prompt_injection_check.py
+  tests\test_audit.py
+  tests\test_crm.py
+  tests\test_evaluation.py
+  tests\test_follow_up.py
+  tests\test_gemini.py
+  tests\test_qualification.py
+  tests\test_routing.py
+  tests\test_scoring.py
+  tests\test_sensitive_leads.py
+  tests\test_status.py
+  tests\__init__.py
+.env
+.env.example
+.gitignore
+leads.db
+project_structure.txt
+README.md
+requirements.txt
