@@ -67,3 +67,15 @@ class QualificationData(BaseModel):
         ge=0,
         le=1
     )
+
+
+from typing import Literal
+
+class LeadScoreResult(BaseModel):
+    score: int = Field(ge=0, le=100)
+    category: Literal["Hot", "Warm", "Cold"]
+    reason: str
+    confidence: float = Field(ge=0, le=1)
+    signals: list[str] = Field(default_factory=list)
+    requires_human_review: bool = False
+    review_reason: str | None = None
