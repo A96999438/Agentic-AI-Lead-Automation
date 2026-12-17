@@ -11,11 +11,12 @@ from app.schemas import (
 )
 
 from app.database import init_db, get_db
-from app.models import Lead, InboundEvent
+from app.models import Lead, InboundEvent, LeadActivity
 
 from agents.qualification_agent import qualify_lead
 from services.lead_service import create_or_update_lead
 from services.scoring_service import score_lead
+from services.routing_service import route_lead, is_opt_out_request
 
 
 @asynccontextmanager
@@ -26,7 +27,7 @@ async def lifespan(app: FastAPI):
 
 app = FastAPI(
     title="Agentic AI Lead Automation",
-    description="AI-powered lead capture, qualification and scoring system",
+    description="AI-powered lead capture, qualification, scoring and routing system",
     version="1.0.0",
     lifespan=lifespan
 )
@@ -73,11 +74,9 @@ def process_lead(
 
     # 2. Gemini qualification.
     try:
-
         qualification = qualify_lead(normalized_lead)
 
     except Exception as error:
-
         print(
             "Lead qualification failed:",
             type(error).__name__
@@ -90,14 +89,12 @@ def process_lead(
 
     # 3. Python lead scoring.
     try:
-
         scoring_result = score_lead(
             qualification=qualification,
             message=normalized_lead.message
         )
 
     except Exception as error:
-
         print(
             "Lead scoring failed:",
             type(error).__name__
@@ -108,9 +105,27 @@ def process_lead(
             detail="Lead scoring failed"
         )
 
-    # 4. Save lead and qualification in CRM.
+    # 4. Decide the next action for the lead.
     try:
+        routing_result = route_lead(
+            qualification=qualification,
+            scoring=scoring_result,
+            message=normalized_lead.message
+        )
 
+    except Exception as error:
+        print(
+            "Lead routing failed:",
+            type(error).__name__
+        )
+
+        raise HTTPException(
+            status_code=500,
+            detail="Lead routing failed"
+        )
+
+    # 5. Save lead, qualification, scoring and routing in CRM.
+    try:
         lead_id, created_new_lead = create_or_update_lead(
             db=db,
             payload=None,
@@ -118,7 +133,6 @@ def process_lead(
             qualification=qualification
         )
 
-        # 5. Save scoring result.
         lead_record = db.query(Lead).filter_by(
             id=lead_id
         ).first()
@@ -126,24 +140,46 @@ def process_lead(
         if lead_record is None:
             raise RuntimeError("Saved lead could not be found")
 
+        # Save scoring details.
         lead_record.score = scoring_result.category
         lead_record.score_reason = scoring_result.reason
         lead_record.confidence = scoring_result.confidence
 
-        qualification_data = (
-            qualification.model_dump(mode="json")
-        )
+        # Save all AI processing results together.
+        qualification_data = qualification.model_dump(mode="json")
 
         qualification_data["scoring"] = (
             scoring_result.model_dump(mode="json")
         )
 
+        qualification_data["routing"] = (
+            routing_result.model_dump(mode="json")
+        )
+
         lead_record.qualification_data = qualification_data
+
+        # Update CRM status based on routing decision.
+        lead_record.status = routing_result.status
+
+        # Record opt-out requests permanently.
+        if is_opt_out_request(normalized_lead.message):
+            lead_record.opted_out = "true"
+
+        # Add routing decision to activity history.
+        activity = LeadActivity(
+            lead_id=lead_id,
+            event_type="lead_routed",
+            description=(
+                f"Lead routed to {routing_result.route}. "
+                f"Reason: {routing_result.reason}"
+            )
+        )
+
+        db.add(activity)
 
         db.commit()
 
     except Exception as error:
-
         db.rollback()
 
         print(
@@ -156,7 +192,7 @@ def process_lead(
             detail="Unable to save lead in the CRM"
         )
 
-    # 6. Return the processing result.
+    # 6. Return the complete processing result.
     return {
         "message": "Lead processed successfully",
         "duplicate": False,
@@ -164,7 +200,8 @@ def process_lead(
         "new_lead_created": created_new_lead,
         "source": normalized_lead.source,
         "qualification": qualification.model_dump(mode="json"),
-        "scoring": scoring_result.model_dump(mode="json")
+        "scoring": scoring_result.model_dump(mode="json"),
+        "routing": routing_result.model_dump(mode="json")
     }
 
 
