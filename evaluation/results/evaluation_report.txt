@@ -1,0 +1,98 @@
+LEAD AUTOMATION EVALUATION REPORT
+=============================================
+
+Total leads: 30
+Successful: 30
+Failed: 0
+Accuracy: 76.67%
+Human review accuracy: 83.33%
+Hot lead recall: 100.00%
+Average latency: 6.623 seconds
+
+ROUTING DISTRIBUTION
+consultation_booking: 5
+personalized_follow_up: 4
+nurture: 17
+human_review: 4
+
+CONFUSION MATRIX
+Labels: ['Hot', 'Warm', 'Cold']
+[[ 5  0  0]
+ [ 0  4  7]
+ [ 0  0 14]]
+
+CLASSIFICATION REPORT
+              precision    recall  f1-score   support
+
+         Hot       1.00      1.00      1.00         5
+        Warm       1.00      0.36      0.53        11
+        Cold       0.67      1.00      0.80        14
+
+    accuracy                           0.77        30
+   macro avg       0.89      0.79      0.78        30
+weighted avg       0.84      0.77      0.74        30
+
+FAILED CASES
+No failures.
+
+INDIVIDUAL RESULTS
+
+H01 | hot | Expected: Hot | Predicted: Hot | Status: success
+
+H02 | hot | Expected: Hot | Predicted: Hot | Status: success
+
+H03 | hot | Expected: Hot | Predicted: Hot | Status: success
+
+H04 | hot | Expected: Hot | Predicted: Hot | Status: success
+
+H05 | hot | Expected: Hot | Predicted: Hot | Status: success
+
+W01 | warm | Expected: Warm | Predicted: Warm | Status: success
+
+W02 | warm | Expected: Warm | Predicted: Cold | Status: success
+
+W03 | warm | Expected: Warm | Predicted: Cold | Status: success
+
+W04 | warm | Expected: Warm | Predicted: Cold | Status: success
+
+W05 | warm | Expected: Warm | Predicted: Cold | Status: success
+
+C01 | cold | Expected: Cold | Predicted: Cold | Status: success
+
+C02 | cold | Expected: Cold | Predicted: Cold | Status: success
+
+C03 | cold | Expected: Cold | Predicted: Cold | Status: success
+
+C04 | cold | Expected: Cold | Predicted: Cold | Status: success
+
+C05 | cold | Expected: Cold | Predicted: Cold | Status: success
+
+A01 | ambiguous | Expected: Cold | Predicted: Cold | Status: success
+
+A02 | ambiguous | Expected: Warm | Predicted: Cold | Status: success
+
+A03 | ambiguous | Expected: Cold | Predicted: Cold | Status: success
+
+A04 | ambiguous | Expected: Warm | Predicted: Cold | Status: success
+
+A05 | ambiguous | Expected: Cold | Predicted: Cold | Status: success
+
+D01 | duplicate | Expected: Warm | Predicted: Warm | Status: success
+
+D02 | duplicate | Expected: Warm | Predicted: Warm | Status: success
+
+D03 | duplicate | Expected: Warm | Predicted: Warm | Status: success
+
+S01 | sensitive | Expected: Cold | Predicted: Cold | Status: success
+
+S02 | sensitive | Expected: Warm | Predicted: Cold | Status: success
+
+S03 | sensitive | Expected: Cold | Predicted: Cold | Status: success
+
+S04 | sensitive | Expected: Cold | Predicted: Cold | Status: success
+
+N01 | noisy | Expected: Cold | Predicted: Cold | Status: success
+
+N02 | noisy | Expected: Cold | Predicted: Cold | Status: success
+
+N03 | noisy | Expected: Cold | Predicted: Cold | Status: success
