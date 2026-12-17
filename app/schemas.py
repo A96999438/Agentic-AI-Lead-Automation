@@ -87,3 +87,28 @@ class LeadScoreResult(BaseModel):
     requires_human_review: bool = False
 
     review_reason: str | None = None
+
+
+class LeadRoutingResult(BaseModel):
+    route: Literal[
+        "human_review",
+        "consultation_booking",
+        "personalized_follow_up",
+        "nurture",
+        "opt_out"
+    ]
+
+    status: Literal[
+        "Human Review",
+        "Contacting",
+        "Follow-up",
+        "Nurture",
+        "Opted Out"
+    ]
+
+    reason: str
+    next_action: str
+
+    message_draft: str | None = None
+
+    suppress_automated_contact: bool = False
