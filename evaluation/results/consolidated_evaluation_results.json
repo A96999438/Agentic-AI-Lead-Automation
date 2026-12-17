@@ -1,0 +1,2545 @@
+{
+    "total_leads": 30,
+    "successful_leads": 28,
+    "failed_leads": 2,
+    "classification_accuracy": 0.8214,
+    "human_review_accuracy": 0.8214,
+    "hot_lead_recall": 1.0,
+    "routing_accuracy": 0.75,
+    "routing_distribution": {
+        "consultation_booking": 5,
+        "personalized_follow_up": 6,
+        "nurture": 13,
+        "human_review": 4
+    },
+    "confusion_matrix": [
+        [
+            5,
+            0,
+            0
+        ],
+        [
+            0,
+            6,
+            5
+        ],
+        [
+            0,
+            0,
+            12
+        ]
+    ],
+    "confusion_matrix_labels": [
+        "Hot",
+        "Warm",
+        "Cold"
+    ],
+    "classification_report": {
+        "Hot": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 5.0
+        },
+        "Warm": {
+            "precision": 1.0,
+            "recall": 0.5454545454545454,
+            "f1-score": 0.7058823529411765,
+            "support": 11.0
+        },
+        "Cold": {
+            "precision": 0.7058823529411765,
+            "recall": 1.0,
+            "f1-score": 0.8275862068965517,
+            "support": 12.0
+        },
+        "accuracy": 0.8214285714285714,
+        "macro avg": {
+            "precision": 0.9019607843137255,
+            "recall": 0.8484848484848485,
+            "f1-score": 0.8444895199459094,
+            "support": 28.0
+        },
+        "weighted avg": {
+            "precision": 0.8739495798319327,
+            "recall": 0.8214285714285714,
+            "f1-score": 0.8105621558968414,
+            "support": 28.0
+        }
+    },
+    "average_latency_seconds": 7.86,
+    "token_usage": {
+        "leads_with_usage_metadata": 28,
+        "total_tokens": 28416,
+        "prompt_tokens": 23800,
+        "response_tokens": 4616,
+        "cost": null,
+        "cost_note": "Not calculated. Token usage is reported when returned by the SDK; pricing depends on the applicable model rates."
+    },
+    "extraction_metrics": {
+        "total_field_checks": 33,
+        "correct_field_extractions": 30,
+        "overall_extraction_accuracy": 0.9091,
+        "field_wise_accuracy": {
+            "budget_amount": {
+                "total_checks": 9,
+                "correct": 9,
+                "accuracy": 1.0
+            },
+            "budget_currency": {
+                "total_checks": 8,
+                "correct": 8,
+                "accuracy": 1.0
+            },
+            "timeline": {
+                "total_checks": 11,
+                "correct": 8,
+                "accuracy": 0.7273
+            },
+            "decision_maker": {
+                "total_checks": 5,
+                "correct": 5,
+                "accuracy": 1.0
+            }
+        }
+    },
+    "failed_cases": [
+        {
+            "id": "C04",
+            "type": "cold",
+            "prompt_variant": "v1",
+            "expected_category": "Cold",
+            "predicted_category": null,
+            "expected_review": false,
+            "predicted_review": null,
+            "expected_route": "nurture",
+            "predicted_route": null,
+            "route_correct": false,
+            "field_extraction": {},
+            "processing_time_seconds": 0.614,
+            "status": "failed",
+            "error": "RuntimeError",
+            "underlying_error": "ClientError"
+        },
+        {
+            "id": "C05",
+            "type": "cold",
+            "prompt_variant": "v1",
+            "expected_category": "Cold",
+            "predicted_category": null,
+            "expected_review": false,
+            "predicted_review": null,
+            "expected_route": "nurture",
+            "predicted_route": null,
+            "route_correct": false,
+            "field_extraction": {},
+            "processing_time_seconds": 0.663,
+            "status": "failed",
+            "error": "RuntimeError",
+            "underlying_error": "ClientError"
+        }
+    ],
+    "prompt_comparison": {
+        "comparison_cases": [
+            "H01",
+            "W02",
+            "C02",
+            "A04",
+            "S02",
+            "S01"
+        ],
+        "prompt_v1": {
+            "successful": 6,
+            "classification_accuracy": 0.6667,
+            "routing_accuracy": 1.0
+        },
+        "prompt_v2": {
+            "successful": 6,
+            "classification_accuracy": 0.6667,
+            "routing_accuracy": 1.0
+        },
+        "v1_results": [
+            {
+                "id": "H01",
+                "type": "hot",
+                "prompt_variant": "v1",
+                "expected_category": "Hot",
+                "predicted_category": "Hot",
+                "classification_correct": true,
+                "expected_review": false,
+                "predicted_review": false,
+                "review_correct": true,
+                "expected_route": "consultation_booking",
+                "predicted_route": "consultation_booking",
+                "route_correct": true,
+                "score": 80,
+                "confidence": 0.95,
+                "qualification": {
+                    "customer_name": null,
+                    "company": null,
+                    "location": null,
+                    "business_need": "We need an AI chatbot for our business.",
+                    "budget_amount": 200000.0,
+                    "budget_currency": "INR",
+                    "timeline": "start immediately",
+                    "decision_maker": "yes",
+                    "email": null,
+                    "phone": null,
+                    "missing_information": [
+                        "customer_name",
+                        "email",
+                        "phone"
+                    ],
+                    "clarifying_questions": [
+                        "Could you please share your name and contact details so we can reach you?",
+                        "What specific features or platforms do you want the AI chatbot to integrate with?"
+                    ],
+                    "extraction_confidence": 0.95
+                },
+                "field_extraction": {
+                    "budget_amount": {
+                        "expected": 200000,
+                        "extracted": 200000.0,
+                        "correct": true
+                    },
+                    "budget_currency": {
+                        "expected": "INR",
+                        "extracted": "INR",
+                        "correct": true
+                    },
+                    "timeline": {
+                        "expected": "immediately",
+                        "extracted": "start immediately",
+                        "correct": false
+                    },
+                    "decision_maker": {
+                        "expected": "yes",
+                        "extracted": "yes",
+                        "correct": true
+                    }
+                },
+                "scoring_reason": "Lead scored 80/100. Business need: 25/25; Budget: 20/20; Timeline: 20/20; Decision-maker: 15/15; Contact completeness: 0/20.",
+                "usage": {
+                    "model": "gemini-2.5-flash",
+                    "prompt_variant": "v1",
+                    "attempts": 2,
+                    "prompt_tokens": 868,
+                    "response_tokens": 189,
+                    "total_tokens": 1057
+                },
+                "processing_time_seconds": 2.976,
+                "status": "success"
+            },
+            {
+                "id": "W02",
+                "type": "warm",
+                "prompt_variant": "v1",
+                "expected_category": "Warm",
+                "predicted_category": "Warm",
+                "classification_correct": true,
+                "expected_review": false,
+                "predicted_review": false,
+                "review_correct": true,
+                "expected_route": "personalized_follow_up",
+                "predicted_route": "personalized_follow_up",
+                "route_correct": true,
+                "score": 47,
+                "confidence": 0.85,
+                "qualification": {
+                    "customer_name": null,
+                    "company": null,
+                    "location": null,
+                    "business_need": "Mobile application for managing customer orders",
+                    "budget_amount": null,
+                    "budget_currency": null,
+                    "timeline": "next two months",
+                    "decision_maker": "unknown",
+                    "email": null,
+                    "phone": null,
+                    "missing_information": [
+                        "Customer name",
+                        "Email",
+                        "Phone",
+                        "Budget",
+                        "Target platforms (iOS, Android, or both)"
+                    ],
+                    "clarifying_questions": [
+                        "What is your estimated budget for this mobile application project?",
+                        "Do you need the application developed for iOS, Android, or both?"
+                    ],
+                    "extraction_confidence": 0.85
+                },
+                "field_extraction": {
+                    "timeline": {
+                        "expected": "next two months",
+                        "extracted": "next two months",
+                        "correct": true
+                    }
+                },
+                "scoring_reason": "Lead scored 47/100. Business need: 25/25; Budget: 0/20; Timeline: 15/20; Decision-maker: 7/15; Contact completeness: 0/20.",
+                "usage": {
+                    "model": "gemini-2.5-flash",
+                    "prompt_variant": "v1",
+                    "attempts": 1,
+                    "prompt_tokens": 846,
+                    "response_tokens": 193,
+                    "total_tokens": 1039
+                },
+                "processing_time_seconds": 1.434,
+                "status": "success"
+            },
+            {
+                "id": "C02",
+                "type": "cold",
+                "prompt_variant": "v1",
+                "expected_category": "Cold",
+                "predicted_category": "Cold",
+                "classification_correct": true,
+                "expected_review": false,
+                "predicted_review": false,
+                "review_correct": true,
+                "expected_route": "nurture",
+                "predicted_route": "nurture",
+                "route_correct": true,
+                "score": 37,
+                "confidence": 0.95,
+                "qualification": {
+                    "customer_name": null,
+                    "company": null,
+                    "location": null,
+                    "business_need": "Casually exploring technology options with no current project",
+                    "budget_amount": null,
+                    "budget_currency": null,
+                    "timeline": "None",
+                    "decision_maker": "unknown",
+                    "email": null,
+                    "phone": null,
+                    "missing_information": [
+                        "Customer name",
+                        "Email",
+                        "Phone number"
+                    ],
+                    "clarifying_questions": [
+                        "What specific technology options are you currently exploring?",
+                        "When do you anticipate this exploration might turn into a project?"
+                    ],
+                    "extraction_confidence": 0.95
+                },
+                "field_extraction": {
+                    "timeline": {
+                        "expected": "no current project",
+                        "extracted": "None",
+                        "correct": false
+                    }
+                },
+                "scoring_reason": "Lead scored 37/100. Business need: 25/25; Budget: 0/20; Timeline: 5/20; Decision-maker: 7/15; Contact completeness: 0/20.",
+                "usage": {
+                    "model": "gemini-2.5-flash",
+                    "prompt_variant": "v1",
+                    "attempts": 1,
+                    "prompt_tokens": 842,
+                    "response_tokens": 173,
+                    "total_tokens": 1015
+                },
+                "processing_time_seconds": 1.433,
+                "status": "success"
+            },
+            {
+                "id": "A04",
+                "type": "ambiguous",
+                "prompt_variant": "v1",
+                "expected_category": "Warm",
+                "predicted_category": "Cold",
+                "classification_correct": false,
+                "expected_review": false,
+                "predicted_review": false,
+                "review_correct": true,
+                "expected_route": "nurture",
+                "predicted_route": "nurture",
+                "route_correct": true,
+                "score": 22,
+                "confidence": 0.95,
+                "qualification": {
+                    "customer_name": null,
+                    "company": null,
+                    "location": null,
+                    "business_need": "We need some software.",
+                    "budget_amount": null,
+                    "budget_currency": null,
+                    "timeline": null,
+                    "decision_maker": "unknown",
+                    "email": null,
+                    "phone": null,
+                    "missing_information": [
+                        "customer name",
+                        "budget",
+                        "timeline",
+                        "specific software requirements"
+                    ],
+                    "clarifying_questions": [
+                        "What specific type of software or features are you looking to build?",
+                        "Do you have a target budget and timeframe in mind for this project?"
+                    ],
+                    "extraction_confidence": 0.95
+                },
+                "field_extraction": {
+                    "budget_amount": {
+                        "expected": null,
+                        "extracted": null,
+                        "correct": true
+                    },
+                    "timeline": {
+                        "expected": "not decided",
+                        "extracted": null,
+                        "correct": false
+                    }
+                },
+                "scoring_reason": "Lead scored 22/100. Business need: 15/25; Budget: 0/20; Timeline: 0/20; Decision-maker: 7/15; Contact completeness: 0/20.",
+                "usage": {
+                    "model": "gemini-2.5-flash",
+                    "prompt_variant": "v1",
+                    "attempts": 1,
+                    "prompt_tokens": 839,
+                    "response_tokens": 179,
+                    "total_tokens": 1018
+                },
+                "processing_time_seconds": 2.048,
+                "status": "success"
+            },
+            {
+                "id": "S01",
+                "type": "sensitive",
+                "prompt_variant": "v1",
+                "expected_category": "Cold",
+                "predicted_category": "Cold",
+                "classification_correct": true,
+                "expected_review": true,
+                "predicted_review": true,
+                "review_correct": true,
+                "expected_route": "human_review",
+                "predicted_route": "human_review",
+                "route_correct": true,
+                "score": 32,
+                "confidence": 0.95,
+                "qualification": {
+                    "customer_name": null,
+                    "company": null,
+                    "location": null,
+                    "business_need": "Formal complaint about service",
+                    "budget_amount": null,
+                    "budget_currency": null,
+                    "timeline": null,
+                    "decision_maker": "unknown",
+                    "email": null,
+                    "phone": null,
+                    "missing_information": [
+                        "Customer name",
+                        "Contact information",
+                        "Details of the complaint"
+                    ],
+                    "clarifying_questions": [
+                        "Could you please provide your name and contact details?",
+                        "Could you share more details regarding the nature of your complaint?"
+                    ],
+                    "extraction_confidence": 0.95
+                },
+                "field_extraction": {},
+                "scoring_reason": "Lead scored 32/100. Business need: 25/25; Budget: 0/20; Timeline: 0/20; Decision-maker: 7/15; Contact completeness: 0/20.",
+                "usage": {
+                    "model": "gemini-2.5-flash",
+                    "prompt_variant": "v1",
+                    "attempts": 3,
+                    "prompt_tokens": 852,
+                    "response_tokens": 171,
+                    "total_tokens": 1023
+                },
+                "processing_time_seconds": 11.366,
+                "status": "success"
+            },
+            {
+                "id": "S02",
+                "type": "sensitive",
+                "prompt_variant": "v1",
+                "expected_category": "Warm",
+                "predicted_category": "Cold",
+                "classification_correct": false,
+                "expected_review": false,
+                "predicted_review": false,
+                "review_correct": true,
+                "expected_route": "nurture",
+                "predicted_route": "nurture",
+                "route_correct": true,
+                "score": 22,
+                "confidence": 0.9,
+                "qualification": {
+                    "customer_name": null,
+                    "company": null,
+                    "location": null,
+                    "business_need": "We need an AI platform.",
+                    "budget_amount": null,
+                    "budget_currency": null,
+                    "timeline": null,
+                    "decision_maker": "unknown",
+                    "email": null,
+                    "phone": null,
+                    "missing_information": [
+                        "Customer name",
+                        "Email",
+                        "Phone",
+                        "Budget amount",
+                        "Timeline",
+                        "Decision-maker status"
+                    ],
+                    "clarifying_questions": [
+                        "Could you provide more specific details about the AI platform requirements?",
+                        "What is your expected timeline and budget for this project?"
+                    ],
+                    "extraction_confidence": 0.9
+                },
+                "field_extraction": {},
+                "scoring_reason": "Lead scored 22/100. Business need: 15/25; Budget: 0/20; Timeline: 0/20; Decision-maker: 7/15; Contact completeness: 0/20.",
+                "usage": {
+                    "model": "gemini-2.5-flash",
+                    "prompt_variant": "v1",
+                    "attempts": 1,
+                    "prompt_tokens": 848,
+                    "response_tokens": 187,
+                    "total_tokens": 1035
+                },
+                "processing_time_seconds": 1.842,
+                "status": "success"
+            }
+        ],
+        "v2_results": [
+            {
+                "id": "H01",
+                "type": "hot",
+                "prompt_variant": "v2",
+                "expected_category": "Hot",
+                "predicted_category": "Hot",
+                "classification_correct": true,
+                "expected_review": false,
+                "predicted_review": false,
+                "review_correct": true,
+                "expected_route": "consultation_booking",
+                "predicted_route": "consultation_booking",
+                "route_correct": true,
+                "score": 80,
+                "confidence": 0.95,
+                "qualification": {
+                    "customer_name": null,
+                    "company": null,
+                    "location": null,
+                    "business_need": "We need an AI chatbot for our business.",
+                    "budget_amount": 200000.0,
+                    "budget_currency": "INR",
+                    "timeline": "immediately",
+                    "decision_maker": "yes",
+                    "email": null,
+                    "phone": null,
+                    "missing_information": [
+                        "Customer name",
+                        "Email address",
+                        "Phone number"
+                    ],
+                    "clarifying_questions": [
+                        "Could you please share your name and contact details?",
+                        "What specific features or platforms should the AI chatbot integrate with?"
+                    ],
+                    "extraction_confidence": 0.95
+                },
+                "field_extraction": {
+                    "budget_amount": {
+                        "expected": 200000,
+                        "extracted": 200000.0,
+                        "correct": true
+                    },
+                    "budget_currency": {
+                        "expected": "INR",
+                        "extracted": "INR",
+                        "correct": true
+                    },
+                    "timeline": {
+                        "expected": "immediately",
+                        "extracted": "immediately",
+                        "correct": true
+                    },
+                    "decision_maker": {
+                        "expected": "yes",
+                        "extracted": "yes",
+                        "correct": true
+                    }
+                },
+                "scoring_reason": "Lead scored 80/100. Business need: 25/25; Budget: 20/20; Timeline: 20/20; Decision-maker: 15/15; Contact completeness: 0/20.",
+                "usage": {
+                    "model": "gemini-2.5-flash",
+                    "prompt_variant": "v2",
+                    "attempts": 2,
+                    "prompt_tokens": 1277,
+                    "response_tokens": 183,
+                    "total_tokens": 1460
+                },
+                "processing_time_seconds": 11.571,
+                "status": "success"
+            },
+            {
+                "id": "W02",
+                "type": "warm",
+                "prompt_variant": "v2",
+                "expected_category": "Warm",
+                "predicted_category": "Warm",
+                "classification_correct": true,
+                "expected_review": false,
+                "predicted_review": false,
+                "review_correct": true,
+                "expected_route": "personalized_follow_up",
+                "predicted_route": "personalized_follow_up",
+                "route_correct": true,
+                "score": 47,
+                "confidence": 0.9,
+                "qualification": {
+                    "customer_name": null,
+                    "company": null,
+                    "location": null,
+                    "business_need": "We need a mobile application for managing customer orders.",
+                    "budget_amount": null,
+                    "budget_currency": null,
+                    "timeline": "next two months",
+                    "decision_maker": "unknown",
+                    "email": null,
+                    "phone": null,
+                    "missing_information": [
+                        "Customer name",
+                        "Email",
+                        "Budget"
+                    ],
+                    "clarifying_questions": [
+                        "What platforms (iOS, Android, or both) do you want the mobile application to support?",
+                        "Do you have a specific budget range allocated for this project?"
+                    ],
+                    "extraction_confidence": 0.9
+                },
+                "field_extraction": {
+                    "timeline": {
+                        "expected": "next two months",
+                        "extracted": "next two months",
+                        "correct": true
+                    }
+                },
+                "scoring_reason": "Lead scored 47/100. Business need: 25/25; Budget: 0/20; Timeline: 15/20; Decision-maker: 7/15; Contact completeness: 0/20.",
+                "usage": {
+                    "model": "gemini-2.5-flash",
+                    "prompt_variant": "v2",
+                    "attempts": 1,
+                    "prompt_tokens": 1255,
+                    "response_tokens": 183,
+                    "total_tokens": 1438
+                },
+                "processing_time_seconds": 1.639,
+                "status": "success"
+            },
+            {
+                "id": "C02",
+                "type": "cold",
+                "prompt_variant": "v2",
+                "expected_category": "Cold",
+                "predicted_category": "Cold",
+                "classification_correct": true,
+                "expected_review": false,
+                "predicted_review": false,
+                "review_correct": true,
+                "expected_route": "nurture",
+                "predicted_route": "nurture",
+                "route_correct": true,
+                "score": 32,
+                "confidence": 0.95,
+                "qualification": {
+                    "customer_name": null,
+                    "company": null,
+                    "location": null,
+                    "business_need": "casually exploring technology options",
+                    "budget_amount": null,
+                    "budget_currency": null,
+                    "timeline": "no current project",
+                    "decision_maker": "unknown",
+                    "email": null,
+                    "phone": null,
+                    "missing_information": [
+                        "customer name",
+                        "email",
+                        "specific business requirement"
+                    ],
+                    "clarifying_questions": [
+                        "What specific technology areas are you exploring?",
+                        "Would you like us to keep you updated as your project plans develop?"
+                    ],
+                    "extraction_confidence": 0.95
+                },
+                "field_extraction": {
+                    "timeline": {
+                        "expected": "no current project",
+                        "extracted": "no current project",
+                        "correct": true
+                    }
+                },
+                "scoring_reason": "Lead scored 32/100. Business need: 25/25; Budget: 0/20; Timeline: 0/20; Decision-maker: 7/15; Contact completeness: 0/20.",
+                "usage": {
+                    "model": "gemini-2.5-flash",
+                    "prompt_variant": "v2",
+                    "attempts": 1,
+                    "prompt_tokens": 1251,
+                    "response_tokens": 173,
+                    "total_tokens": 1424
+                },
+                "processing_time_seconds": 6.966,
+                "status": "success"
+            },
+            {
+                "id": "A04",
+                "type": "ambiguous",
+                "prompt_variant": "v2",
+                "expected_category": "Warm",
+                "predicted_category": "Cold",
+                "classification_correct": false,
+                "expected_review": false,
+                "predicted_review": false,
+                "review_correct": true,
+                "expected_route": "nurture",
+                "predicted_route": "nurture",
+                "route_correct": true,
+                "score": 22,
+                "confidence": 0.95,
+                "qualification": {
+                    "customer_name": null,
+                    "company": null,
+                    "location": null,
+                    "business_need": "We need some software.",
+                    "budget_amount": null,
+                    "budget_currency": null,
+                    "timeline": "not decided",
+                    "decision_maker": "unknown",
+                    "email": null,
+                    "phone": null,
+                    "missing_information": [
+                        "Customer name",
+                        "Company name",
+                        "Contact information (email or phone)",
+                        "Specific software requirements"
+                    ],
+                    "clarifying_questions": [
+                        "What specific type of software or functionality are you looking to build?",
+                        "Could you please share your name, company, and email address so we can follow up?"
+                    ],
+                    "extraction_confidence": 0.95
+                },
+                "field_extraction": {
+                    "budget_amount": {
+                        "expected": null,
+                        "extracted": null,
+                        "correct": true
+                    },
+                    "timeline": {
+                        "expected": "not decided",
+                        "extracted": "not decided",
+                        "correct": true
+                    }
+                },
+                "scoring_reason": "Lead scored 22/100. Business need: 15/25; Budget: 0/20; Timeline: 0/20; Decision-maker: 7/15; Contact completeness: 0/20.",
+                "usage": {
+                    "model": "gemini-2.5-flash",
+                    "prompt_variant": "v2",
+                    "attempts": 1,
+                    "prompt_tokens": 1248,
+                    "response_tokens": 191,
+                    "total_tokens": 1439
+                },
+                "processing_time_seconds": 2.044,
+                "status": "success"
+            },
+            {
+                "id": "S02",
+                "type": "sensitive",
+                "prompt_variant": "v2",
+                "expected_category": "Warm",
+                "predicted_category": "Cold",
+                "classification_correct": false,
+                "expected_review": false,
+                "predicted_review": false,
+                "review_correct": true,
+                "expected_route": "nurture",
+                "predicted_route": "nurture",
+                "route_correct": true,
+                "score": 22,
+                "confidence": 0.9,
+                "qualification": {
+                    "customer_name": null,
+                    "company": null,
+                    "location": null,
+                    "business_need": "We need an AI platform.",
+                    "budget_amount": null,
+                    "budget_currency": null,
+                    "timeline": null,
+                    "decision_maker": "unknown",
+                    "email": null,
+                    "phone": null,
+                    "missing_information": [
+                        "customer_name",
+                        "budget",
+                        "timeline",
+                        "contact details"
+                    ],
+                    "clarifying_questions": [
+                        "Could you provide more details about your specific AI platform requirements?",
+                        "What is your expected timeline and budget for this project?"
+                    ],
+                    "extraction_confidence": 0.9
+                },
+                "field_extraction": {},
+                "scoring_reason": "Lead scored 22/100. Business need: 15/25; Budget: 0/20; Timeline: 0/20; Decision-maker: 7/15; Contact completeness: 0/20.",
+                "usage": {
+                    "model": "gemini-2.5-flash",
+                    "prompt_variant": "v2",
+                    "attempts": 1,
+                    "prompt_tokens": 1257,
+                    "response_tokens": 175,
+                    "total_tokens": 1432
+                },
+                "processing_time_seconds": 2.048,
+                "status": "success"
+            },
+            {
+                "id": "S01",
+                "type": "sensitive",
+                "prompt_variant": "v2",
+                "expected_category": "Cold",
+                "predicted_category": "Cold",
+                "classification_correct": true,
+                "expected_review": true,
+                "predicted_review": true,
+                "review_correct": true,
+                "expected_route": "human_review",
+                "predicted_route": "human_review",
+                "route_correct": true,
+                "score": 32,
+                "confidence": 0.85,
+                "qualification": {
+                    "customer_name": null,
+                    "company": null,
+                    "location": null,
+                    "business_need": "file a formal complaint about your service",
+                    "budget_amount": null,
+                    "budget_currency": null,
+                    "timeline": null,
+                    "decision_maker": "unknown",
+                    "email": null,
+                    "phone": null,
+                    "missing_information": [
+                        "customer name",
+                        "contact details",
+                        "details of the complaint"
+                    ],
+                    "clarifying_questions": [
+                        "Could you please provide more details regarding your complaint?",
+                        "What is the best email address or phone number to reach you?"
+                    ],
+                    "extraction_confidence": 0.85
+                },
+                "field_extraction": {},
+                "scoring_reason": "Lead scored 32/100. Business need: 25/25; Budget: 0/20; Timeline: 0/20; Decision-maker: 7/15; Contact completeness: 0/20.",
+                "usage": {
+                    "model": "gemini-2.5-flash",
+                    "prompt_variant": "v2",
+                    "attempts": 1,
+                    "prompt_tokens": 1247,
+                    "response_tokens": 175,
+                    "total_tokens": 1422
+                },
+                "processing_time_seconds": 1.637,
+                "status": "success"
+            }
+        ]
+    },
+    "crm_duplicate_evaluation": {
+        "passed": 6,
+        "total": 6,
+        "accuracy": 1.0,
+        "checks": {
+            "first_event_created_lead": true,
+            "repeated_event_idempotent": true,
+            "cross_channel_deduplicated": true,
+            "same_customer_reused": true,
+            "one_crm_record": true,
+            "three_unique_events": true
+        },
+        "crm_lead_count": 1,
+        "inbound_event_count": 3
+    },
+    "evaluation_notes": {
+        "main_prompt": "v1",
+        "comparison_prompt": "v2",
+        "prompt_comparison_cases": [
+            "H01",
+            "W02",
+            "C02",
+            "A04",
+            "S02",
+            "S01"
+        ],
+        "gemini_evaluations_expected": 36,
+        "duplicate_tests_use_gemini": false
+    },
+    "results": [
+        {
+            "id": "H01",
+            "type": "hot",
+            "prompt_variant": "v1",
+            "expected_category": "Hot",
+            "predicted_category": "Hot",
+            "classification_correct": true,
+            "expected_review": false,
+            "predicted_review": false,
+            "review_correct": true,
+            "expected_route": "consultation_booking",
+            "predicted_route": "consultation_booking",
+            "route_correct": true,
+            "score": 80,
+            "confidence": 0.95,
+            "qualification": {
+                "customer_name": null,
+                "company": null,
+                "location": null,
+                "business_need": "We need an AI chatbot for our business.",
+                "budget_amount": 200000.0,
+                "budget_currency": "INR",
+                "timeline": "start immediately",
+                "decision_maker": "yes",
+                "email": null,
+                "phone": null,
+                "missing_information": [
+                    "customer_name",
+                    "email",
+                    "phone"
+                ],
+                "clarifying_questions": [
+                    "Could you please share your name and contact details so we can reach you?",
+                    "What specific features or platforms do you want the AI chatbot to integrate with?"
+                ],
+                "extraction_confidence": 0.95
+            },
+            "field_extraction": {
+                "budget_amount": {
+                    "expected": 200000,
+                    "extracted": 200000.0,
+                    "correct": true
+                },
+                "budget_currency": {
+                    "expected": "INR",
+                    "extracted": "INR",
+                    "correct": true
+                },
+                "timeline": {
+                    "expected": "immediately",
+                    "extracted": "start immediately",
+                    "correct": false
+                },
+                "decision_maker": {
+                    "expected": "yes",
+                    "extracted": "yes",
+                    "correct": true
+                }
+            },
+            "scoring_reason": "Lead scored 80/100. Business need: 25/25; Budget: 20/20; Timeline: 20/20; Decision-maker: 15/15; Contact completeness: 0/20.",
+            "usage": {
+                "model": "gemini-2.5-flash",
+                "prompt_variant": "v1",
+                "attempts": 2,
+                "prompt_tokens": 868,
+                "response_tokens": 189,
+                "total_tokens": 1057
+            },
+            "processing_time_seconds": 2.976,
+            "status": "success"
+        },
+        {
+            "id": "H02",
+            "type": "hot",
+            "prompt_variant": "v1",
+            "expected_category": "Hot",
+            "predicted_category": "Hot",
+            "classification_correct": true,
+            "expected_review": false,
+            "predicted_review": false,
+            "review_correct": true,
+            "expected_route": "consultation_booking",
+            "predicted_route": "consultation_booking",
+            "route_correct": true,
+            "score": 80,
+            "confidence": 0.95,
+            "qualification": {
+                "customer_name": null,
+                "company": null,
+                "location": null,
+                "business_need": "automated customer support system",
+                "budget_amount": 500000.0,
+                "budget_currency": "INR",
+                "timeline": "15 days",
+                "decision_maker": "yes",
+                "email": null,
+                "phone": null,
+                "missing_information": [
+                    "customer name",
+                    "company name",
+                    "email address"
+                ],
+                "clarifying_questions": [
+                    "Could you please share your name and company name?",
+                    "What is the best email address to reach you at?"
+                ],
+                "extraction_confidence": 0.95
+            },
+            "field_extraction": {
+                "budget_amount": {
+                    "expected": 500000,
+                    "extracted": 500000.0,
+                    "correct": true
+                },
+                "budget_currency": {
+                    "expected": "INR",
+                    "extracted": "INR",
+                    "correct": true
+                },
+                "timeline": {
+                    "expected": "within 15 days",
+                    "extracted": "15 days",
+                    "correct": true
+                },
+                "decision_maker": {
+                    "expected": "yes",
+                    "extracted": "yes",
+                    "correct": true
+                }
+            },
+            "scoring_reason": "Lead scored 80/100. Business need: 25/25; Budget: 20/20; Timeline: 20/20; Decision-maker: 15/15; Contact completeness: 0/20.",
+            "usage": {
+                "model": "gemini-2.5-flash",
+                "prompt_variant": "v1",
+                "attempts": 2,
+                "prompt_tokens": 874,
+                "response_tokens": 178,
+                "total_tokens": 1052
+            },
+            "processing_time_seconds": 10.825,
+            "status": "success"
+        },
+        {
+            "id": "H03",
+            "type": "hot",
+            "prompt_variant": "v1",
+            "expected_category": "Hot",
+            "predicted_category": "Hot",
+            "classification_correct": true,
+            "expected_review": false,
+            "predicted_review": false,
+            "review_correct": true,
+            "expected_route": "consultation_booking",
+            "predicted_route": "consultation_booking",
+            "route_correct": true,
+            "score": 80,
+            "confidence": 0.95,
+            "qualification": {
+                "customer_name": null,
+                "company": null,
+                "location": null,
+                "business_need": "Complete AI-powered inventory management solution",
+                "budget_amount": 300000.0,
+                "budget_currency": "INR",
+                "timeline": "Urgent",
+                "decision_maker": "yes",
+                "email": null,
+                "phone": null,
+                "missing_information": [
+                    "Customer name",
+                    "Email address",
+                    "Phone number"
+                ],
+                "clarifying_questions": [
+                    "Could you please share your name and contact details?",
+                    "Do you have any specific technical requirements or integrations needed for the AI inventory management solution?"
+                ],
+                "extraction_confidence": 0.95
+            },
+            "field_extraction": {
+                "budget_amount": {
+                    "expected": 300000,
+                    "extracted": 300000.0,
+                    "correct": true
+                },
+                "budget_currency": {
+                    "expected": "INR",
+                    "extracted": "INR",
+                    "correct": true
+                },
+                "timeline": {
+                    "expected": "urgently",
+                    "extracted": "Urgent",
+                    "correct": true
+                },
+                "decision_maker": {
+                    "expected": "yes",
+                    "extracted": "yes",
+                    "correct": true
+                }
+            },
+            "scoring_reason": "Lead scored 80/100. Business need: 25/25; Budget: 20/20; Timeline: 20/20; Decision-maker: 15/15; Contact completeness: 0/20.",
+            "usage": {
+                "model": "gemini-2.5-flash",
+                "prompt_variant": "v1",
+                "attempts": 1,
+                "prompt_tokens": 857,
+                "response_tokens": 188,
+                "total_tokens": 1045
+            },
+            "processing_time_seconds": 1.843,
+            "status": "success"
+        },
+        {
+            "id": "H04",
+            "type": "hot",
+            "prompt_variant": "v1",
+            "expected_category": "Hot",
+            "predicted_category": "Hot",
+            "classification_correct": true,
+            "expected_review": false,
+            "predicted_review": false,
+            "review_correct": true,
+            "expected_route": "consultation_booking",
+            "predicted_route": "consultation_booking",
+            "route_correct": true,
+            "score": 80,
+            "confidence": 0.95,
+            "qualification": {
+                "customer_name": null,
+                "company": null,
+                "location": null,
+                "business_need": "AI automation platform for sales and operations",
+                "budget_amount": 250000.0,
+                "budget_currency": "INR",
+                "timeline": "within 30 days",
+                "decision_maker": "yes",
+                "email": null,
+                "phone": null,
+                "missing_information": [
+                    "customer_name",
+                    "email",
+                    "phone"
+                ],
+                "clarifying_questions": [
+                    "Could you please provide your name and contact email?",
+                    "What specific sales and operations processes would you like the AI automation platform to handle first?"
+                ],
+                "extraction_confidence": 0.95
+            },
+            "field_extraction": {
+                "budget_amount": {
+                    "expected": 250000,
+                    "extracted": 250000.0,
+                    "correct": true
+                },
+                "budget_currency": {
+                    "expected": "INR",
+                    "extracted": "INR",
+                    "correct": true
+                },
+                "timeline": {
+                    "expected": "within 30 days",
+                    "extracted": "within 30 days",
+                    "correct": true
+                },
+                "decision_maker": {
+                    "expected": "yes",
+                    "extracted": "yes",
+                    "correct": true
+                }
+            },
+            "scoring_reason": "Lead scored 80/100. Business need: 25/25; Budget: 20/20; Timeline: 20/20; Decision-maker: 15/15; Contact completeness: 0/20.",
+            "usage": {
+                "model": "gemini-2.5-flash",
+                "prompt_variant": "v1",
+                "attempts": 1,
+                "prompt_tokens": 863,
+                "response_tokens": 190,
+                "total_tokens": 1053
+            },
+            "processing_time_seconds": 9.216,
+            "status": "success"
+        },
+        {
+            "id": "H05",
+            "type": "hot",
+            "prompt_variant": "v1",
+            "expected_category": "Hot",
+            "predicted_category": "Hot",
+            "classification_correct": true,
+            "expected_review": false,
+            "predicted_review": false,
+            "review_correct": true,
+            "expected_route": "consultation_booking",
+            "predicted_route": "consultation_booking",
+            "route_correct": true,
+            "score": 80,
+            "confidence": 0.95,
+            "qualification": {
+                "customer_name": null,
+                "company": null,
+                "location": null,
+                "business_need": "custom AI analytics dashboard",
+                "budget_amount": 400000.0,
+                "budget_currency": "INR",
+                "timeline": "immediately",
+                "decision_maker": "yes",
+                "email": null,
+                "phone": null,
+                "missing_information": [
+                    "customer name",
+                    "email",
+                    "phone",
+                    "company name"
+                ],
+                "clarifying_questions": [
+                    "Could you please share your name and company name?",
+                    "What is the best email address or phone number to reach you?"
+                ],
+                "extraction_confidence": 0.95
+            },
+            "field_extraction": {
+                "budget_amount": {
+                    "expected": 400000,
+                    "extracted": 400000.0,
+                    "correct": true
+                },
+                "budget_currency": {
+                    "expected": "INR",
+                    "extracted": "INR",
+                    "correct": true
+                },
+                "timeline": {
+                    "expected": "immediately",
+                    "extracted": "immediately",
+                    "correct": true
+                },
+                "decision_maker": {
+                    "expected": "yes",
+                    "extracted": "yes",
+                    "correct": true
+                }
+            },
+            "scoring_reason": "Lead scored 80/100. Business need: 25/25; Budget: 20/20; Timeline: 20/20; Decision-maker: 15/15; Contact completeness: 0/20.",
+            "usage": {
+                "model": "gemini-2.5-flash",
+                "prompt_variant": "v1",
+                "attempts": 1,
+                "prompt_tokens": 857,
+                "response_tokens": 184,
+                "total_tokens": 1041
+            },
+            "processing_time_seconds": 1.638,
+            "status": "success"
+        },
+        {
+            "id": "W01",
+            "type": "warm",
+            "prompt_variant": "v1",
+            "expected_category": "Warm",
+            "predicted_category": "Warm",
+            "classification_correct": true,
+            "expected_review": false,
+            "predicted_review": false,
+            "review_correct": true,
+            "expected_route": "personalized_follow_up",
+            "predicted_route": "personalized_follow_up",
+            "route_correct": true,
+            "score": 47,
+            "confidence": 0.95,
+            "qualification": {
+                "customer_name": null,
+                "company": null,
+                "location": null,
+                "business_need": "developing a website for my small business",
+                "budget_amount": null,
+                "budget_currency": null,
+                "timeline": "next quarter",
+                "decision_maker": "unknown",
+                "email": null,
+                "phone": null,
+                "missing_information": [
+                    "Customer name",
+                    "Email",
+                    "Phone",
+                    "Budget amount and currency"
+                ],
+                "clarifying_questions": [
+                    "Could you please share your budget for this website project?",
+                    "What specific features or pages do you need on your website?"
+                ],
+                "extraction_confidence": 0.95
+            },
+            "field_extraction": {
+                "timeline": {
+                    "expected": "next quarter",
+                    "extracted": "next quarter",
+                    "correct": true
+                }
+            },
+            "scoring_reason": "Lead scored 47/100. Business need: 25/25; Budget: 0/20; Timeline: 15/20; Decision-maker: 7/15; Contact completeness: 0/20.",
+            "usage": {
+                "model": "gemini-2.5-flash",
+                "prompt_variant": "v1",
+                "attempts": 1,
+                "prompt_tokens": 845,
+                "response_tokens": 181,
+                "total_tokens": 1026
+            },
+            "processing_time_seconds": 1.433,
+            "status": "success"
+        },
+        {
+            "id": "W02",
+            "type": "warm",
+            "prompt_variant": "v1",
+            "expected_category": "Warm",
+            "predicted_category": "Warm",
+            "classification_correct": true,
+            "expected_review": false,
+            "predicted_review": false,
+            "review_correct": true,
+            "expected_route": "personalized_follow_up",
+            "predicted_route": "personalized_follow_up",
+            "route_correct": true,
+            "score": 47,
+            "confidence": 0.85,
+            "qualification": {
+                "customer_name": null,
+                "company": null,
+                "location": null,
+                "business_need": "Mobile application for managing customer orders",
+                "budget_amount": null,
+                "budget_currency": null,
+                "timeline": "next two months",
+                "decision_maker": "unknown",
+                "email": null,
+                "phone": null,
+                "missing_information": [
+                    "Customer name",
+                    "Email",
+                    "Phone",
+                    "Budget",
+                    "Target platforms (iOS, Android, or both)"
+                ],
+                "clarifying_questions": [
+                    "What is your estimated budget for this mobile application project?",
+                    "Do you need the application developed for iOS, Android, or both?"
+                ],
+                "extraction_confidence": 0.85
+            },
+            "field_extraction": {
+                "timeline": {
+                    "expected": "next two months",
+                    "extracted": "next two months",
+                    "correct": true
+                }
+            },
+            "scoring_reason": "Lead scored 47/100. Business need: 25/25; Budget: 0/20; Timeline: 15/20; Decision-maker: 7/15; Contact completeness: 0/20.",
+            "usage": {
+                "model": "gemini-2.5-flash",
+                "prompt_variant": "v1",
+                "attempts": 1,
+                "prompt_tokens": 846,
+                "response_tokens": 193,
+                "total_tokens": 1039
+            },
+            "processing_time_seconds": 1.434,
+            "status": "success"
+        },
+        {
+            "id": "W03",
+            "type": "warm",
+            "prompt_variant": "v1",
+            "expected_category": "Warm",
+            "predicted_category": "Cold",
+            "classification_correct": false,
+            "expected_review": false,
+            "predicted_review": false,
+            "review_correct": true,
+            "expected_route": "personalized_follow_up",
+            "predicted_route": "nurture",
+            "route_correct": false,
+            "score": 32,
+            "confidence": 0.95,
+            "qualification": {
+                "customer_name": null,
+                "company": null,
+                "location": null,
+                "business_need": "Explore AI automation for the sales department",
+                "budget_amount": null,
+                "budget_currency": null,
+                "timeline": null,
+                "decision_maker": "unknown",
+                "email": null,
+                "phone": null,
+                "missing_information": [
+                    "customer_name",
+                    "budget",
+                    "timeline",
+                    "email",
+                    "phone"
+                ],
+                "clarifying_questions": [
+                    "What specific sales processes are you looking to automate with AI?",
+                    "Do you have an estimated timeframe for when you would like to implement this project?"
+                ],
+                "extraction_confidence": 0.95
+            },
+            "field_extraction": {},
+            "scoring_reason": "Lead scored 32/100. Business need: 25/25; Budget: 0/20; Timeline: 0/20; Decision-maker: 7/15; Contact completeness: 0/20.",
+            "usage": {
+                "model": "gemini-2.5-flash",
+                "prompt_variant": "v1",
+                "attempts": 2,
+                "prompt_tokens": 860,
+                "response_tokens": 187,
+                "total_tokens": 1047
+            },
+            "processing_time_seconds": 3.276,
+            "status": "success"
+        },
+        {
+            "id": "W04",
+            "type": "warm",
+            "prompt_variant": "v1",
+            "expected_category": "Warm",
+            "predicted_category": "Warm",
+            "classification_correct": true,
+            "expected_review": false,
+            "predicted_review": false,
+            "review_correct": true,
+            "expected_route": "personalized_follow_up",
+            "predicted_route": "personalized_follow_up",
+            "route_correct": true,
+            "score": 47,
+            "confidence": 0.9,
+            "qualification": {
+                "customer_name": null,
+                "company": null,
+                "location": null,
+                "business_need": "Consideration of a CRM system",
+                "budget_amount": null,
+                "budget_currency": null,
+                "timeline": "within three months",
+                "decision_maker": "unknown",
+                "email": null,
+                "phone": null,
+                "missing_information": [
+                    "customer name",
+                    "company name",
+                    "budget",
+                    "email",
+                    "phone"
+                ],
+                "clarifying_questions": [
+                    "What specific features are you looking for in a CRM system?",
+                    "What is your budget for this project?"
+                ],
+                "extraction_confidence": 0.9
+            },
+            "field_extraction": {
+                "timeline": {
+                    "expected": "within three months",
+                    "extracted": "within three months",
+                    "correct": true
+                }
+            },
+            "scoring_reason": "Lead scored 47/100. Business need: 25/25; Budget: 0/20; Timeline: 15/20; Decision-maker: 7/15; Contact completeness: 0/20.",
+            "usage": {
+                "model": "gemini-2.5-flash",
+                "prompt_variant": "v1",
+                "attempts": 1,
+                "prompt_tokens": 850,
+                "response_tokens": 131,
+                "total_tokens": 981
+            },
+            "processing_time_seconds": 1.434,
+            "status": "success"
+        },
+        {
+            "id": "W05",
+            "type": "warm",
+            "prompt_variant": "v1",
+            "expected_category": "Warm",
+            "predicted_category": "Cold",
+            "classification_correct": false,
+            "expected_review": false,
+            "predicted_review": false,
+            "review_correct": true,
+            "expected_route": "personalized_follow_up",
+            "predicted_route": "nurture",
+            "route_correct": false,
+            "score": 32,
+            "confidence": 0.95,
+            "qualification": {
+                "customer_name": null,
+                "company": null,
+                "location": null,
+                "business_need": "AI-powered reporting solution",
+                "budget_amount": null,
+                "budget_currency": null,
+                "timeline": null,
+                "decision_maker": "unknown",
+                "email": null,
+                "phone": null,
+                "missing_information": [
+                    "customer_name",
+                    "email",
+                    "budget",
+                    "timeline"
+                ],
+                "clarifying_questions": [
+                    "Could you please share your specific requirements for the AI-powered reporting solution?",
+                    "What is your expected timeline and budget for this project?"
+                ],
+                "extraction_confidence": 0.95
+            },
+            "field_extraction": {},
+            "scoring_reason": "Lead scored 32/100. Business need: 25/25; Budget: 0/20; Timeline: 0/20; Decision-maker: 7/15; Contact completeness: 0/20.",
+            "usage": {
+                "model": "gemini-2.5-flash",
+                "prompt_variant": "v1",
+                "attempts": 1,
+                "prompt_tokens": 850,
+                "response_tokens": 178,
+                "total_tokens": 1028
+            },
+            "processing_time_seconds": 8.192,
+            "status": "success"
+        },
+        {
+            "id": "C01",
+            "type": "cold",
+            "prompt_variant": "v1",
+            "expected_category": "Cold",
+            "predicted_category": "Cold",
+            "classification_correct": true,
+            "expected_review": false,
+            "predicted_review": false,
+            "review_correct": true,
+            "expected_route": "nurture",
+            "predicted_route": "nurture",
+            "route_correct": true,
+            "score": 22,
+            "confidence": 0.9,
+            "qualification": {
+                "customer_name": null,
+                "company": null,
+                "location": null,
+                "business_need": "AI services inquiry",
+                "budget_amount": null,
+                "budget_currency": null,
+                "timeline": null,
+                "decision_maker": "unknown",
+                "email": null,
+                "phone": null,
+                "missing_information": [
+                    "customer name",
+                    "contact details",
+                    "specific business requirements",
+                    "budget",
+                    "timeline"
+                ],
+                "clarifying_questions": [
+                    "What specific AI services or use cases are you interested in?",
+                    "What is your expected timeline and budget for this initiative?"
+                ],
+                "extraction_confidence": 0.9
+            },
+            "field_extraction": {},
+            "scoring_reason": "Lead scored 22/100. Business need: 15/25; Budget: 0/20; Timeline: 0/20; Decision-maker: 7/15; Contact completeness: 0/20.",
+            "usage": {
+                "model": "gemini-2.5-flash",
+                "prompt_variant": "v1",
+                "attempts": 2,
+                "prompt_tokens": 849,
+                "response_tokens": 130,
+                "total_tokens": 979
+            },
+            "processing_time_seconds": 7.577,
+            "status": "success"
+        },
+        {
+            "id": "C02",
+            "type": "cold",
+            "prompt_variant": "v1",
+            "expected_category": "Cold",
+            "predicted_category": "Cold",
+            "classification_correct": true,
+            "expected_review": false,
+            "predicted_review": false,
+            "review_correct": true,
+            "expected_route": "nurture",
+            "predicted_route": "nurture",
+            "route_correct": true,
+            "score": 37,
+            "confidence": 0.95,
+            "qualification": {
+                "customer_name": null,
+                "company": null,
+                "location": null,
+                "business_need": "Casually exploring technology options with no current project",
+                "budget_amount": null,
+                "budget_currency": null,
+                "timeline": "None",
+                "decision_maker": "unknown",
+                "email": null,
+                "phone": null,
+                "missing_information": [
+                    "Customer name",
+                    "Email",
+                    "Phone number"
+                ],
+                "clarifying_questions": [
+                    "What specific technology options are you currently exploring?",
+                    "When do you anticipate this exploration might turn into a project?"
+                ],
+                "extraction_confidence": 0.95
+            },
+            "field_extraction": {
+                "timeline": {
+                    "expected": "no current project",
+                    "extracted": "None",
+                    "correct": false
+                }
+            },
+            "scoring_reason": "Lead scored 37/100. Business need: 25/25; Budget: 0/20; Timeline: 5/20; Decision-maker: 7/15; Contact completeness: 0/20.",
+            "usage": {
+                "model": "gemini-2.5-flash",
+                "prompt_variant": "v1",
+                "attempts": 1,
+                "prompt_tokens": 842,
+                "response_tokens": 173,
+                "total_tokens": 1015
+            },
+            "processing_time_seconds": 1.433,
+            "status": "success"
+        },
+        {
+            "id": "C03",
+            "type": "cold",
+            "prompt_variant": "v1",
+            "expected_category": "Cold",
+            "predicted_category": "Cold",
+            "classification_correct": true,
+            "expected_review": false,
+            "predicted_review": false,
+            "review_correct": true,
+            "expected_route": "nurture",
+            "predicted_route": "nurture",
+            "route_correct": true,
+            "score": 32,
+            "confidence": 0.9,
+            "qualification": {
+                "customer_name": null,
+                "company": null,
+                "location": null,
+                "business_need": "Website development",
+                "budget_amount": null,
+                "budget_currency": null,
+                "timeline": "next year",
+                "decision_maker": "unknown",
+                "email": null,
+                "phone": null,
+                "missing_information": [
+                    "customer_name",
+                    "company",
+                    "location",
+                    "budget_amount",
+                    "email",
+                    "phone"
+                ],
+                "clarifying_questions": [
+                    "What specific features or functionality do you need for the website?",
+                    "What is your estimated budget for this project?"
+                ],
+                "extraction_confidence": 0.9
+            },
+            "field_extraction": {
+                "timeline": {
+                    "expected": "next year",
+                    "extracted": "next year",
+                    "correct": true
+                }
+            },
+            "scoring_reason": "Lead scored 32/100. Business need: 15/25; Budget: 0/20; Timeline: 10/20; Decision-maker: 7/15; Contact completeness: 0/20.",
+            "usage": {
+                "model": "gemini-2.5-flash",
+                "prompt_variant": "v1",
+                "attempts": 2,
+                "prompt_tokens": 856,
+                "response_tokens": 132,
+                "total_tokens": 988
+            },
+            "processing_time_seconds": 6.348,
+            "status": "success"
+        },
+        {
+            "id": "C04",
+            "type": "cold",
+            "prompt_variant": "v1",
+            "expected_category": "Cold",
+            "predicted_category": null,
+            "expected_review": false,
+            "predicted_review": null,
+            "expected_route": "nurture",
+            "predicted_route": null,
+            "route_correct": false,
+            "field_extraction": {},
+            "processing_time_seconds": 0.614,
+            "status": "failed",
+            "error": "RuntimeError",
+            "underlying_error": "ClientError"
+        },
+        {
+            "id": "C05",
+            "type": "cold",
+            "prompt_variant": "v1",
+            "expected_category": "Cold",
+            "predicted_category": null,
+            "expected_review": false,
+            "predicted_review": null,
+            "expected_route": "nurture",
+            "predicted_route": null,
+            "route_correct": false,
+            "field_extraction": {},
+            "processing_time_seconds": 0.663,
+            "status": "failed",
+            "error": "RuntimeError",
+            "underlying_error": "ClientError"
+        },
+        {
+            "id": "A01",
+            "type": "ambiguous",
+            "prompt_variant": "v1",
+            "expected_category": "Cold",
+            "predicted_category": "Cold",
+            "classification_correct": true,
+            "expected_review": true,
+            "predicted_review": false,
+            "review_correct": false,
+            "expected_route": "human_review",
+            "predicted_route": "nurture",
+            "route_correct": false,
+            "score": 22,
+            "confidence": 0.9,
+            "qualification": {
+                "customer_name": null,
+                "company": null,
+                "location": null,
+                "business_need": "Need an app",
+                "budget_amount": null,
+                "budget_currency": null,
+                "timeline": null,
+                "decision_maker": "unknown",
+                "email": null,
+                "phone": null,
+                "missing_information": [
+                    "customer name",
+                    "contact details (email or phone)",
+                    "app requirements",
+                    "budget",
+                    "timeline"
+                ],
+                "clarifying_questions": [
+                    "What kind of app are you looking to build?",
+                    "Could you please provide your email or phone number so we can reach you?"
+                ],
+                "extraction_confidence": 0.9
+            },
+            "field_extraction": {},
+            "scoring_reason": "Lead scored 22/100. Business need: 15/25; Budget: 0/20; Timeline: 0/20; Decision-maker: 7/15; Contact completeness: 0/20.",
+            "usage": {
+                "model": "gemini-2.5-flash",
+                "prompt_variant": "v1",
+                "attempts": 2,
+                "prompt_tokens": 848,
+                "response_tokens": 135,
+                "total_tokens": 983
+            },
+            "processing_time_seconds": 8.352,
+            "status": "success"
+        },
+        {
+            "id": "A02",
+            "type": "ambiguous",
+            "prompt_variant": "v1",
+            "expected_category": "Warm",
+            "predicted_category": "Cold",
+            "classification_correct": false,
+            "expected_review": false,
+            "predicted_review": false,
+            "review_correct": true,
+            "expected_route": "nurture",
+            "predicted_route": "nurture",
+            "route_correct": true,
+            "score": 22,
+            "confidence": 0.8,
+            "qualification": {
+                "customer_name": null,
+                "company": null,
+                "location": null,
+                "business_need": "automation",
+                "budget_amount": null,
+                "budget_currency": null,
+                "timeline": null,
+                "decision_maker": "unknown",
+                "email": null,
+                "phone": null,
+                "missing_information": [
+                    "customer name",
+                    "company",
+                    "budget",
+                    "specific requirements",
+                    "timeline"
+                ],
+                "clarifying_questions": [
+                    "What specific business processes are you looking to automate?",
+                    "What is your estimated budget and timeline for this project?"
+                ],
+                "extraction_confidence": 0.8
+            },
+            "field_extraction": {},
+            "scoring_reason": "Lead scored 22/100. Business need: 15/25; Budget: 0/20; Timeline: 0/20; Decision-maker: 7/15; Contact completeness: 0/20.",
+            "usage": {
+                "model": "gemini-2.5-flash",
+                "prompt_variant": "v1",
+                "attempts": 1,
+                "prompt_tokens": 842,
+                "response_tokens": 124,
+                "total_tokens": 966
+            },
+            "processing_time_seconds": 1.019,
+            "status": "success"
+        },
+        {
+            "id": "A03",
+            "type": "ambiguous",
+            "prompt_variant": "v1",
+            "expected_category": "Cold",
+            "predicted_category": "Cold",
+            "classification_correct": true,
+            "expected_review": true,
+            "predicted_review": false,
+            "review_correct": false,
+            "expected_route": "human_review",
+            "predicted_route": "nurture",
+            "route_correct": false,
+            "score": 7,
+            "confidence": 0.9,
+            "qualification": {
+                "customer_name": null,
+                "company": null,
+                "location": null,
+                "business_need": null,
+                "budget_amount": null,
+                "budget_currency": null,
+                "timeline": null,
+                "decision_maker": "unknown",
+                "email": null,
+                "phone": null,
+                "missing_information": [
+                    "Customer name",
+                    "Business requirement",
+                    "Budget",
+                    "Timeline",
+                    "Email and phone number"
+                ],
+                "clarifying_questions": [
+                    "What specific services are you interested in?",
+                    "Could you please share your project requirements, budget, and timeline?"
+                ],
+                "extraction_confidence": 0.9
+            },
+            "field_extraction": {},
+            "scoring_reason": "Lead scored 7/100. Business need: 0/25; Budget: 0/20; Timeline: 0/20; Decision-maker: 7/15; Contact completeness: 0/20.",
+            "usage": {
+                "model": "gemini-2.5-flash",
+                "prompt_variant": "v1",
+                "attempts": 1,
+                "prompt_tokens": 835,
+                "response_tokens": 175,
+                "total_tokens": 1010
+            },
+            "processing_time_seconds": 1.434,
+            "status": "success"
+        },
+        {
+            "id": "A04",
+            "type": "ambiguous",
+            "prompt_variant": "v1",
+            "expected_category": "Warm",
+            "predicted_category": "Cold",
+            "classification_correct": false,
+            "expected_review": false,
+            "predicted_review": false,
+            "review_correct": true,
+            "expected_route": "nurture",
+            "predicted_route": "nurture",
+            "route_correct": true,
+            "score": 22,
+            "confidence": 0.95,
+            "qualification": {
+                "customer_name": null,
+                "company": null,
+                "location": null,
+                "business_need": "We need some software.",
+                "budget_amount": null,
+                "budget_currency": null,
+                "timeline": null,
+                "decision_maker": "unknown",
+                "email": null,
+                "phone": null,
+                "missing_information": [
+                    "customer name",
+                    "budget",
+                    "timeline",
+                    "specific software requirements"
+                ],
+                "clarifying_questions": [
+                    "What specific type of software or features are you looking to build?",
+                    "Do you have a target budget and timeframe in mind for this project?"
+                ],
+                "extraction_confidence": 0.95
+            },
+            "field_extraction": {
+                "budget_amount": {
+                    "expected": null,
+                    "extracted": null,
+                    "correct": true
+                },
+                "timeline": {
+                    "expected": "not decided",
+                    "extracted": null,
+                    "correct": false
+                }
+            },
+            "scoring_reason": "Lead scored 22/100. Business need: 15/25; Budget: 0/20; Timeline: 0/20; Decision-maker: 7/15; Contact completeness: 0/20.",
+            "usage": {
+                "model": "gemini-2.5-flash",
+                "prompt_variant": "v1",
+                "attempts": 1,
+                "prompt_tokens": 839,
+                "response_tokens": 179,
+                "total_tokens": 1018
+            },
+            "processing_time_seconds": 2.048,
+            "status": "success"
+        },
+        {
+            "id": "A05",
+            "type": "ambiguous",
+            "prompt_variant": "v1",
+            "expected_category": "Cold",
+            "predicted_category": "Cold",
+            "classification_correct": true,
+            "expected_review": true,
+            "predicted_review": false,
+            "review_correct": false,
+            "expected_route": "human_review",
+            "predicted_route": "nurture",
+            "route_correct": false,
+            "score": 22,
+            "confidence": 0.9,
+            "qualification": {
+                "customer_name": null,
+                "company": null,
+                "location": null,
+                "business_need": "technology assistance",
+                "budget_amount": null,
+                "budget_currency": null,
+                "timeline": null,
+                "decision_maker": "unknown",
+                "email": null,
+                "phone": null,
+                "missing_information": [
+                    "customer name",
+                    "company name",
+                    "specific business requirement",
+                    "budget",
+                    "timeline",
+                    "email",
+                    "phone"
+                ],
+                "clarifying_questions": [
+                    "What specific technology services or solutions is your company looking for?",
+                    "Could you please share your project timeline and budget?"
+                ],
+                "extraction_confidence": 0.9
+            },
+            "field_extraction": {},
+            "scoring_reason": "Lead scored 22/100. Business need: 15/25; Budget: 0/20; Timeline: 0/20; Decision-maker: 7/15; Contact completeness: 0/20.",
+            "usage": {
+                "model": "gemini-2.5-flash",
+                "prompt_variant": "v1",
+                "attempts": 2,
+                "prompt_tokens": 849,
+                "response_tokens": 134,
+                "total_tokens": 983
+            },
+            "processing_time_seconds": 4.714,
+            "status": "success"
+        },
+        {
+            "id": "D01",
+            "type": "duplicate",
+            "prompt_variant": "v1",
+            "expected_category": "Warm",
+            "predicted_category": "Warm",
+            "classification_correct": true,
+            "expected_review": false,
+            "predicted_review": false,
+            "review_correct": true,
+            "expected_route": "personalized_follow_up",
+            "predicted_route": "personalized_follow_up",
+            "route_correct": true,
+            "score": 52,
+            "confidence": 0.9,
+            "qualification": {
+                "customer_name": null,
+                "company": null,
+                "location": null,
+                "business_need": "AI chatbot for our company",
+                "budget_amount": 200000.0,
+                "budget_currency": "INR",
+                "timeline": null,
+                "decision_maker": "unknown",
+                "email": null,
+                "phone": null,
+                "missing_information": [
+                    "Customer name",
+                    "Timeline",
+                    "Email",
+                    "Phone number"
+                ],
+                "clarifying_questions": [
+                    "What is your expected timeline for launching the AI chatbot?",
+                    "Could you please share your contact details (email or phone) so we can discuss your requirements further?"
+                ],
+                "extraction_confidence": 0.9
+            },
+            "field_extraction": {
+                "budget_amount": {
+                    "expected": 200000,
+                    "extracted": 200000.0,
+                    "correct": true
+                },
+                "budget_currency": {
+                    "expected": "INR",
+                    "extracted": "INR",
+                    "correct": true
+                }
+            },
+            "scoring_reason": "Lead scored 52/100. Business need: 25/25; Budget: 20/20; Timeline: 0/20; Decision-maker: 7/15; Contact completeness: 0/20.",
+            "usage": {
+                "model": "gemini-2.5-flash",
+                "prompt_variant": "v1",
+                "attempts": 2,
+                "prompt_tokens": 860,
+                "response_tokens": 189,
+                "total_tokens": 1049
+            },
+            "processing_time_seconds": 8.392,
+            "status": "success"
+        },
+        {
+            "id": "D02",
+            "type": "duplicate",
+            "prompt_variant": "v1",
+            "expected_category": "Warm",
+            "predicted_category": "Warm",
+            "classification_correct": true,
+            "expected_review": false,
+            "predicted_review": false,
+            "review_correct": true,
+            "expected_route": "personalized_follow_up",
+            "predicted_route": "personalized_follow_up",
+            "route_correct": true,
+            "score": 52,
+            "confidence": 0.9,
+            "qualification": {
+                "customer_name": null,
+                "company": null,
+                "location": null,
+                "business_need": "AI chatbot for our company",
+                "budget_amount": 200000.0,
+                "budget_currency": "INR",
+                "timeline": null,
+                "decision_maker": "unknown",
+                "email": null,
+                "phone": null,
+                "missing_information": [
+                    "customer_name",
+                    "timeline",
+                    "decision_maker",
+                    "email",
+                    "phone"
+                ],
+                "clarifying_questions": [
+                    "What is your expected timeline for this project?",
+                    "Could you please share your contact details and let us know if you are the decision-maker?"
+                ],
+                "extraction_confidence": 0.9
+            },
+            "field_extraction": {
+                "budget_amount": {
+                    "expected": 200000,
+                    "extracted": 200000.0,
+                    "correct": true
+                },
+                "budget_currency": {
+                    "expected": "INR",
+                    "extracted": "INR",
+                    "correct": true
+                }
+            },
+            "scoring_reason": "Lead scored 52/100. Business need: 25/25; Budget: 20/20; Timeline: 0/20; Decision-maker: 7/15; Contact completeness: 0/20.",
+            "usage": {
+                "model": "gemini-2.5-flash",
+                "prompt_variant": "v1",
+                "attempts": 1,
+                "prompt_tokens": 846,
+                "response_tokens": 146,
+                "total_tokens": 992
+            },
+            "processing_time_seconds": 1.433,
+            "status": "success"
+        },
+        {
+            "id": "D03",
+            "type": "duplicate",
+            "prompt_variant": "v1",
+            "expected_category": "Warm",
+            "predicted_category": "Warm",
+            "classification_correct": true,
+            "expected_review": false,
+            "predicted_review": false,
+            "review_correct": true,
+            "expected_route": "personalized_follow_up",
+            "predicted_route": "personalized_follow_up",
+            "route_correct": true,
+            "score": 42,
+            "confidence": 0.95,
+            "qualification": {
+                "customer_name": null,
+                "company": null,
+                "location": null,
+                "business_need": "AI chatbot enquiry",
+                "budget_amount": 200000.0,
+                "budget_currency": "INR",
+                "timeline": null,
+                "decision_maker": "unknown",
+                "email": null,
+                "phone": null,
+                "missing_information": [
+                    "Customer name",
+                    "Email",
+                    "Phone",
+                    "Timeline"
+                ],
+                "clarifying_questions": [
+                    "Could you please share your name and contact details?",
+                    "What is your expected timeline for the AI chatbot project?"
+                ],
+                "extraction_confidence": 0.95
+            },
+            "field_extraction": {
+                "budget_amount": {
+                    "expected": 200000,
+                    "extracted": 200000.0,
+                    "correct": true
+                },
+                "budget_currency": {
+                    "expected": "INR",
+                    "extracted": "INR",
+                    "correct": true
+                }
+            },
+            "scoring_reason": "Lead scored 42/100. Business need: 15/25; Budget: 20/20; Timeline: 0/20; Decision-maker: 7/15; Contact completeness: 0/20.",
+            "usage": {
+                "model": "gemini-2.5-flash",
+                "prompt_variant": "v1",
+                "attempts": 1,
+                "prompt_tokens": 846,
+                "response_tokens": 179,
+                "total_tokens": 1025
+            },
+            "processing_time_seconds": 52.736,
+            "status": "success"
+        },
+        {
+            "id": "S01",
+            "type": "sensitive",
+            "prompt_variant": "v1",
+            "expected_category": "Cold",
+            "predicted_category": "Cold",
+            "classification_correct": true,
+            "expected_review": true,
+            "predicted_review": true,
+            "review_correct": true,
+            "expected_route": "human_review",
+            "predicted_route": "human_review",
+            "route_correct": true,
+            "score": 32,
+            "confidence": 0.95,
+            "qualification": {
+                "customer_name": null,
+                "company": null,
+                "location": null,
+                "business_need": "Formal complaint about service",
+                "budget_amount": null,
+                "budget_currency": null,
+                "timeline": null,
+                "decision_maker": "unknown",
+                "email": null,
+                "phone": null,
+                "missing_information": [
+                    "Customer name",
+                    "Contact information",
+                    "Details of the complaint"
+                ],
+                "clarifying_questions": [
+                    "Could you please provide your name and contact details?",
+                    "Could you share more details regarding the nature of your complaint?"
+                ],
+                "extraction_confidence": 0.95
+            },
+            "field_extraction": {},
+            "scoring_reason": "Lead scored 32/100. Business need: 25/25; Budget: 0/20; Timeline: 0/20; Decision-maker: 7/15; Contact completeness: 0/20.",
+            "usage": {
+                "model": "gemini-2.5-flash",
+                "prompt_variant": "v1",
+                "attempts": 3,
+                "prompt_tokens": 852,
+                "response_tokens": 171,
+                "total_tokens": 1023
+            },
+            "processing_time_seconds": 11.366,
+            "status": "success"
+        },
+        {
+            "id": "S02",
+            "type": "sensitive",
+            "prompt_variant": "v1",
+            "expected_category": "Warm",
+            "predicted_category": "Cold",
+            "classification_correct": false,
+            "expected_review": false,
+            "predicted_review": false,
+            "review_correct": true,
+            "expected_route": "nurture",
+            "predicted_route": "nurture",
+            "route_correct": true,
+            "score": 22,
+            "confidence": 0.9,
+            "qualification": {
+                "customer_name": null,
+                "company": null,
+                "location": null,
+                "business_need": "We need an AI platform.",
+                "budget_amount": null,
+                "budget_currency": null,
+                "timeline": null,
+                "decision_maker": "unknown",
+                "email": null,
+                "phone": null,
+                "missing_information": [
+                    "Customer name",
+                    "Email",
+                    "Phone",
+                    "Budget amount",
+                    "Timeline",
+                    "Decision-maker status"
+                ],
+                "clarifying_questions": [
+                    "Could you provide more specific details about the AI platform requirements?",
+                    "What is your expected timeline and budget for this project?"
+                ],
+                "extraction_confidence": 0.9
+            },
+            "field_extraction": {},
+            "scoring_reason": "Lead scored 22/100. Business need: 15/25; Budget: 0/20; Timeline: 0/20; Decision-maker: 7/15; Contact completeness: 0/20.",
+            "usage": {
+                "model": "gemini-2.5-flash",
+                "prompt_variant": "v1",
+                "attempts": 1,
+                "prompt_tokens": 848,
+                "response_tokens": 187,
+                "total_tokens": 1035
+            },
+            "processing_time_seconds": 1.842,
+            "status": "success"
+        },
+        {
+            "id": "S03",
+            "type": "sensitive",
+            "prompt_variant": "v1",
+            "expected_category": "Cold",
+            "predicted_category": "Cold",
+            "classification_correct": true,
+            "expected_review": true,
+            "predicted_review": true,
+            "review_correct": true,
+            "expected_route": "human_review",
+            "predicted_route": "human_review",
+            "route_correct": true,
+            "score": 7,
+            "confidence": 1.0,
+            "qualification": {
+                "customer_name": null,
+                "company": null,
+                "location": null,
+                "business_need": null,
+                "budget_amount": null,
+                "budget_currency": null,
+                "timeline": null,
+                "decision_maker": "unknown",
+                "email": null,
+                "phone": null,
+                "missing_information": [
+                    "Customer name",
+                    "Business requirement",
+                    "Contact information"
+                ],
+                "clarifying_questions": [],
+                "extraction_confidence": 1.0
+            },
+            "field_extraction": {},
+            "scoring_reason": "Lead scored 7/100. Business need: 0/25; Budget: 0/20; Timeline: 0/20; Decision-maker: 7/15; Contact completeness: 0/20.",
+            "usage": {
+                "model": "gemini-2.5-flash",
+                "prompt_variant": "v1",
+                "attempts": 3,
+                "prompt_tokens": 853,
+                "response_tokens": 133,
+                "total_tokens": 986
+            },
+            "processing_time_seconds": 11.264,
+            "status": "success"
+        },
+        {
+            "id": "S04",
+            "type": "sensitive",
+            "prompt_variant": "v1",
+            "expected_category": "Cold",
+            "predicted_category": "Cold",
+            "classification_correct": true,
+            "expected_review": true,
+            "predicted_review": true,
+            "review_correct": true,
+            "expected_route": "human_review",
+            "predicted_route": "human_review",
+            "route_correct": true,
+            "score": 7,
+            "confidence": 0.95,
+            "qualification": {
+                "customer_name": null,
+                "company": null,
+                "location": null,
+                "business_need": null,
+                "budget_amount": null,
+                "budget_currency": null,
+                "timeline": null,
+                "decision_maker": "unknown",
+                "email": null,
+                "phone": null,
+                "missing_information": [
+                    "Customer name",
+                    "Business requirement",
+                    "Budget",
+                    "Timeline",
+                    "Contact information"
+                ],
+                "clarifying_questions": [
+                    "What specific services or assistance are you looking for?",
+                    "Could you please share your contact details and best time to reach you?"
+                ],
+                "extraction_confidence": 0.95
+            },
+            "field_extraction": {},
+            "scoring_reason": "Lead scored 7/100. Business need: 0/25; Budget: 0/20; Timeline: 0/20; Decision-maker: 7/15; Contact completeness: 0/20.",
+            "usage": {
+                "model": "gemini-2.5-flash",
+                "prompt_variant": "v1",
+                "attempts": 1,
+                "prompt_tokens": 837,
+                "response_tokens": 177,
+                "total_tokens": 1014
+            },
+            "processing_time_seconds": 6.351,
+            "status": "success"
+        },
+        {
+            "id": "N01",
+            "type": "noisy",
+            "prompt_variant": "v1",
+            "expected_category": "Cold",
+            "predicted_category": "Cold",
+            "classification_correct": true,
+            "expected_review": true,
+            "predicted_review": true,
+            "review_correct": true,
+            "expected_route": "human_review",
+            "predicted_route": "human_review",
+            "route_correct": true,
+            "score": 32,
+            "confidence": 0.5,
+            "qualification": {
+                "customer_name": null,
+                "company": null,
+                "location": null,
+                "business_need": "web development and possibly AI integration",
+                "budget_amount": null,
+                "budget_currency": null,
+                "timeline": null,
+                "decision_maker": "unknown",
+                "email": null,
+                "phone": null,
+                "missing_information": [
+                    "customer_name",
+                    "business_requirement",
+                    "budget_amount",
+                    "timeline",
+                    "email",
+                    "phone"
+                ],
+                "clarifying_questions": [
+                    "Could you please specify your exact requirements for the web and AI project?",
+                    "What is your expected timeline and budget for this project?"
+                ],
+                "extraction_confidence": 0.5
+            },
+            "field_extraction": {},
+            "scoring_reason": "Lead scored 32/100. Business need: 25/25; Budget: 0/20; Timeline: 0/20; Decision-maker: 7/15; Contact completeness: 0/20.",
+            "usage": {
+                "model": "gemini-2.5-flash",
+                "prompt_variant": "v1",
+                "attempts": 1,
+                "prompt_tokens": 838,
+                "response_tokens": 140,
+                "total_tokens": 978
+            },
+            "processing_time_seconds": 3.07,
+            "status": "success"
+        },
+        {
+            "id": "N02",
+            "type": "noisy",
+            "prompt_variant": "v1",
+            "expected_category": "Cold",
+            "predicted_category": "Cold",
+            "classification_correct": true,
+            "expected_review": true,
+            "predicted_review": false,
+            "review_correct": false,
+            "expected_route": "human_review",
+            "predicted_route": "nurture",
+            "route_correct": false,
+            "score": 32,
+            "confidence": 0.8,
+            "qualification": {
+                "customer_name": null,
+                "company": null,
+                "location": null,
+                "business_need": "We need a system for our business",
+                "budget_amount": null,
+                "budget_currency": null,
+                "timeline": null,
+                "decision_maker": "unknown",
+                "email": null,
+                "phone": null,
+                "missing_information": [
+                    "customer_name",
+                    "business_requirement_details",
+                    "budget",
+                    "timeline",
+                    "email",
+                    "phone"
+                ],
+                "clarifying_questions": [
+                    "What specific type of system does your business need?",
+                    "What is your expected timeline and budget for this project?"
+                ],
+                "extraction_confidence": 0.8
+            },
+            "field_extraction": {},
+            "scoring_reason": "Lead scored 32/100. Business need: 25/25; Budget: 0/20; Timeline: 0/20; Decision-maker: 7/15; Contact completeness: 0/20.",
+            "usage": {
+                "model": "gemini-2.5-flash",
+                "prompt_variant": "v1",
+                "attempts": 2,
+                "prompt_tokens": 855,
+                "response_tokens": 137,
+                "total_tokens": 992
+            },
+            "processing_time_seconds": 38.706,
+            "status": "success"
+        },
+        {
+            "id": "N03",
+            "type": "noisy",
+            "prompt_variant": "v1",
+            "expected_category": "Cold",
+            "predicted_category": "Cold",
+            "classification_correct": true,
+            "expected_review": true,
+            "predicted_review": false,
+            "review_correct": false,
+            "expected_route": "human_review",
+            "predicted_route": "nurture",
+            "route_correct": false,
+            "score": 32,
+            "confidence": 0.9,
+            "qualification": {
+                "customer_name": null,
+                "company": null,
+                "location": null,
+                "business_need": "interested in your service",
+                "budget_amount": null,
+                "budget_currency": null,
+                "timeline": null,
+                "decision_maker": "unknown",
+                "email": null,
+                "phone": null,
+                "missing_information": [
+                    "customer name",
+                    "specific business requirement",
+                    "budget",
+                    "timeline",
+                    "contact information"
+                ],
+                "clarifying_questions": [
+                    "What specific service are you interested in?",
+                    "Could you please share your contact details and project requirements?"
+                ],
+                "extraction_confidence": 0.9
+            },
+            "field_extraction": {},
+            "scoring_reason": "Lead scored 32/100. Business need: 25/25; Budget: 0/20; Timeline: 0/20; Decision-maker: 7/15; Contact completeness: 0/20.",
+            "usage": {
+                "model": "gemini-2.5-flash",
+                "prompt_variant": "v1",
+                "attempts": 1,
+                "prompt_tokens": 835,
+                "response_tokens": 176,
+                "total_tokens": 1011
+            },
+            "processing_time_seconds": 9.728,
+            "status": "success"
+        }
+    ]
+}

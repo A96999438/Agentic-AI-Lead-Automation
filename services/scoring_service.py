@@ -1,24 +1,51 @@
+
 import re
 
 from app.schemas import QualificationData, LeadScoreResult
 
 
-def score_business_need(qualification: QualificationData):
-    """Score how clearly the customer's business need is understood."""
+def score_business_need(qualification: QualificationData, message: str):
+    """Score genuine business intent and clarity of the use case."""
 
-    need = qualification.business_need
+    need = (qualification.business_need or "").strip().lower()
+    text = (message or "").strip().lower()
 
     if not need:
         return 0, "Business need not provided"
 
-    if len(need.strip()) >= 25:
+    non_business_signals = [
+        "personal knowledge",
+        "personal research",
+        "just curious",
+        "general curiosity",
+        "no business requirement",
+        "no current project",
+        "only researching",
+        "just exploring"
+    ]
+
+    if any(signal in text for signal in non_business_signals):
+        return 0, "No current business requirement identified"
+
+    vague_signals = [
+        "some software",
+        "technology",
+        "your services",
+        "interested in your services",
+        "help our company"
+    ]
+
+    if any(signal in need for signal in vague_signals):
+        return 10, "Business interest expressed but requirements are vague"
+
+    if len(need) >= 25:
         return 25, "Clear business need provided"
 
-    return 15, "Business need provided but lacks detail"
+    return 20, "Business use case identified but needs more detail"
 
 
 def score_budget(qualification: QualificationData):
-    """Score budget information without assuming Prewise pricing."""
+    """Score only explicitly provided budget information."""
 
     if (
         qualification.budget_amount is not None
@@ -29,16 +56,14 @@ def score_budget(qualification: QualificationData):
     return 0, "Budget information missing or unclear"
 
 
-
 def score_timeline(qualification: QualificationData):
     """Score the urgency of the customer's project timeline."""
 
     timeline = (qualification.timeline or "").lower().strip()
 
-    if not timeline:
+    if not timeline or timeline in {"none", "null", "unknown"}:
         return 0, "Project timeline not provided"
 
-    # No confirmed timeline: do not award timeline points.
     unclear_signals = [
         "no current project",
         "not decided",
@@ -46,7 +71,7 @@ def score_timeline(qualification: QualificationData):
         "not sure",
         "no timeline",
         "haven't decided",
-        "have not decided",
+        "have not decided"
     ]
 
     if any(signal in timeline for signal in unclear_signals):
@@ -63,7 +88,7 @@ def score_timeline(qualification: QualificationData):
         "within 30 days",
         "30 days",
         "within a month",
-        "this month",
+        "this month"
     ]
 
     medium_signals = [
@@ -87,7 +112,7 @@ def score_timeline(qualification: QualificationData):
         "next 30 days",
         "60 days",
         "90 days",
-        "quarter",
+        "quarter"
     ]
 
     long_term_signals = [
@@ -96,6 +121,8 @@ def score_timeline(qualification: QualificationData):
         "next year",
         "later",
         "not urgent",
+        "some time",
+        "sometime"
     ]
 
     if any(signal in timeline for signal in urgent_signals):
@@ -123,7 +150,7 @@ def score_decision_maker(qualification: QualificationData):
 
 
 def score_contact_completeness(qualification: QualificationData):
-    """Score the availability of basic contact information."""
+    """Score availability of basic contact information."""
 
     points = 0
     signals = []
@@ -146,12 +173,11 @@ def score_contact_completeness(qualification: QualificationData):
     return points, signals
 
 
-
 def check_human_review(
     qualification: QualificationData,
     message: str
 ):
-    """Identify complaints, legal threats and human assistance requests."""
+    """Identify sensitive messages and explicit human assistance requests."""
 
     text = message.lower().strip()
 
@@ -220,14 +246,14 @@ def check_human_review(
     return False, None
 
 
-
 def score_lead(
     qualification: QualificationData,
     message: str
 ) -> LeadScoreResult:
 
-    # 1. Calculate individual scoring categories.
-    need_points, need_signal = score_business_need(qualification)
+    need_points, need_signal = score_business_need(
+        qualification, message
+    )
 
     budget_points, budget_signal = score_budget(qualification)
 
@@ -241,7 +267,6 @@ def score_lead(
         qualification
     )
 
-    # 2. Calculate total score.
     total_score = (
         need_points
         + budget_points
@@ -250,21 +275,18 @@ def score_lead(
         + contact_points
     )
 
-    # 3. Classify the lead.
     if total_score >= 70:
         category = "Hot"
-    elif total_score >= 40:
+    elif total_score >= 30:
         category = "Warm"
     else:
         category = "Cold"
 
-    # 4. Check whether human review is required.
+        
     requires_review, review_reason = check_human_review(
-        qualification,
-        message
+        qualification, message
     )
 
-    # 5. Collect decision signals.
     signals = [
         need_signal,
         budget_signal,
@@ -272,7 +294,6 @@ def score_lead(
         decision_signal
     ] + contact_signals
 
-    # 6. Explain the scoring decision.
     reason = (
         f"Lead scored {total_score}/100. "
         f"Business need: {need_points}/25; "
