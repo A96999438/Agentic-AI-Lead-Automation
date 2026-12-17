@@ -23,16 +23,18 @@ class InstagramLeadPayload(BaseModel):
 class NormalizedLead(BaseModel):
     source: Literal["website", "instagram"]
     source_event_id: str
+
     name: str | None = None
     email: str | None = None
     phone: str | None = None
+
+    instagram_sender_id: str | None = None
+
     message: str
+
     received_at: datetime = Field(
         default_factory=lambda: datetime.now(timezone.utc)
     )
-
-
-from typing import Literal
 
 
 class QualificationData(BaseModel):
@@ -69,13 +71,19 @@ class QualificationData(BaseModel):
     )
 
 
-from typing import Literal
-
 class LeadScoreResult(BaseModel):
     score: int = Field(ge=0, le=100)
+
     category: Literal["Hot", "Warm", "Cold"]
+
     reason: str
+
     confidence: float = Field(ge=0, le=1)
-    signals: list[str] = Field(default_factory=list)
+
+    signals: list[str] = Field(
+        default_factory=list
+    )
+
     requires_human_review: bool = False
+
     review_reason: str | None = None

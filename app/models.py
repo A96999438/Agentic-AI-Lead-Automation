@@ -12,6 +12,7 @@ from sqlalchemy import (
     JSON,
     UniqueConstraint
 )
+
 from sqlalchemy.orm import relationship
 
 from app.database import Base
@@ -30,6 +31,13 @@ class Lead(Base):
     name = Column(String(150), nullable=True)
     email = Column(String(255), nullable=True, index=True)
     phone = Column(String(30), nullable=True, index=True)
+
+    # Instagram-specific customer identifier
+    instagram_sender_id = Column(
+        String(150),
+        nullable=True,
+        index=True
+    )
 
     message = Column(Text, nullable=False)
 
