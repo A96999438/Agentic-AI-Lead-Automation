@@ -30,3 +30,40 @@ class NormalizedLead(BaseModel):
     received_at: datetime = Field(
         default_factory=lambda: datetime.now(timezone.utc)
     )
+
+
+from typing import Literal
+
+
+class QualificationData(BaseModel):
+    customer_name: str | None = None
+
+    company: str | None = None
+    location: str | None = None
+
+    business_need: str | None = None
+
+    budget_amount: float | None = None
+    budget_currency: str | None = None
+
+    timeline: str | None = None
+
+    decision_maker: Literal[
+        "yes", "no", "unknown"
+    ] = "unknown"
+
+    email: str | None = None
+    phone: str | None = None
+
+    missing_information: list[str] = Field(
+        default_factory=list
+    )
+
+    clarifying_questions: list[str] = Field(
+        default_factory=list
+    )
+
+    extraction_confidence: float = Field(
+        ge=0,
+        le=1
+    )
